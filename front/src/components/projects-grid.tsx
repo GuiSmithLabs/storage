@@ -9,6 +9,7 @@ import Chip from "@mui/material/Chip";
 import { useTranslation } from "react-i18next";
 import type { Project } from "@/clients/project-client/project-client";
 import { useDateTimeFormat } from "@/hooks/use-date-time-format/use-date-time-format";
+import { formatSize } from "@/lib/format-size/format-size";
 import { ROUTES } from "@/lib/routes/routes";
 import { GridToolbarControls } from "./grid-toolbar-controls";
 
@@ -50,6 +51,13 @@ export function ProjectsGrid(props: ProjectsGridProps) {
         ),
       },
       {
+        field: "size",
+        headerName: t("projects.columns.size"),
+        type: "number",
+        width: 140,
+        valueFormatter: (value: number) => formatSize(value, i18n.language),
+      },
+      {
         field: "createdAt",
         headerName: t("projects.columns.createdAt"),
         type: "dateTime",
@@ -58,7 +66,7 @@ export function ProjectsGrid(props: ProjectsGridProps) {
         valueFormatter: (value: Date) => dateTime.format(value),
       },
     ],
-    [t, dateTime],
+    [t, i18n.language, dateTime],
   );
 
   return (

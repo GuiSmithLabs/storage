@@ -11,15 +11,17 @@ import FormControlLabel from "@mui/material/FormControlLabel";
 import Paper from "@mui/material/Paper";
 import Switch from "@mui/material/Switch";
 import TextField from "@mui/material/TextField";
+import Typography from "@mui/material/Typography";
 import { useTranslation } from "react-i18next";
 import type { Project } from "@/clients/project-client/project-client";
 import { useSaveProject } from "@/hooks/use-save-project/use-save-project";
+import { formatSize } from "@/lib/format-size/format-size";
 import { ROUTES } from "@/lib/routes/routes";
 import { HistoryButton } from "./history-button";
 
 // Mesmo formulário para criar (sem `project`) e editar (com `project`)
 export function ProjectForm({ project }: { project?: Project }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { save, saving, failed } = useSaveProject(project?.id);
   const [name, setName] = useState(project?.name ?? "");
   const [description, setDescription] = useState(project?.description ?? "");
@@ -107,6 +109,11 @@ export function ProjectForm({ project }: { project?: Project }) {
         fullWidth
         margin="normal"
       />
+      {project && (
+        <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
+          {t("projects.form.usedSpace", { size: formatSize(project.size, i18n.language) })}
+        </Typography>
+      )}
     </Paper>
   );
 }

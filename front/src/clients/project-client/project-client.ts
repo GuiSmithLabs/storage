@@ -7,6 +7,8 @@ export interface Project {
   description: string | null;
   active: boolean;
   maxFileSizeMb: number;
+  // Bytes de todos os arquivos da aplicação
+  size: number;
   createdAt: string;
   updatedAt: string;
 }

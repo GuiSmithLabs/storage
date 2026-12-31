@@ -100,7 +100,7 @@ export function EntriesTable(props: EntriesTableProps) {
                   {folder.name}
                 </Link>
               </TableCell>
-              <TableCell sx={wideOnly}>-</TableCell>
+              <TableCell sx={wideOnly}>{formatSize(folder.size, i18n.language)}</TableCell>
               <TableCell sx={wideOnly}>{dateTime.format(new Date(folder.createdAt))}</TableCell>
               <TableCell sx={wideOnly}>{dateTime.format(new Date(folder.updatedAt))}</TableCell>
               <TableCell

@@ -1,4 +1,4 @@
-const UNITS = ["B", "KB", "MB", "GB"];
+const UNITS = ["B", "KB", "MB", "GB", "TB"];
 
 export function formatSize(bytes: number, language: string): string {
   let value = bytes;

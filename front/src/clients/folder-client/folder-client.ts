@@ -6,6 +6,8 @@ export interface Folder {
   projectId: string;
   parentId: string | null;
   name: string;
+  // Bytes dos arquivos da pasta e das subpastas
+  size: number;
   createdAt: string;
   updatedAt: string;
 }

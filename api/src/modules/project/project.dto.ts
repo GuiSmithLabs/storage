@@ -55,6 +55,7 @@ export class ProjectResponseDto {
   @ApiProperty({ type: String, nullable: true }) description: string | null;
   @ApiProperty() active: boolean;
   @ApiProperty() maxFileSizeMb: number;
+  @ApiProperty() size: number;
   @ApiProperty({ format: "date-time" }) createdAt: Date;
   @ApiProperty({ format: "date-time" }) updatedAt: Date;
 }

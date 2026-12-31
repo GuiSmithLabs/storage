@@ -37,6 +37,8 @@ const content = {
 describe("FileService", () => {
   const fn = () => jest.fn<(args: any) => Promise<any>>();
   const tx = {
+    $queryRaw: fn(),
+    $executeRaw: fn(),
     project: { findUnique: fn() },
     file: {
       findMany: fn(),
@@ -59,6 +61,7 @@ describe("FileService", () => {
 
   beforeEach(async () => {
     jest.resetAllMocks();
+    tx.$queryRaw.mockResolvedValue([{ id: "p" }]);
     tx.project.findUnique.mockResolvedValue({ id: "p", maxFileSizeMb: 1 });
     const moduleRef = await Test.createTestingModule({
       providers: [
@@ -189,5 +192,39 @@ describe("FileService", () => {
     await expect(service.findBySlug("x")).rejects.toBeInstanceOf(
       NotFoundException,
     );
+  });
+
+  // Parâmetros de cada soma: [bytes, id]
+  const sums = () =>
+    tx.$executeRaw.mock.calls.map((call: any[]) => call.slice(1));
+
+  it("adds the upload to the folder and to the application", async () => {
+    tx.file.findMany.mockResolvedValue([]);
+    tx.file.create.mockResolvedValue({ ...stored, folderId: "d" });
+    await service.upload(content, { folderId: "d" }, TOKEN);
+    expect(sums()).toEqual([
+      ["d", 10],
+      [10, "p"],
+    ]);
+  });
+
+  it("carries the size to the new folder when moving", async () => {
+    tx.file.findFirst.mockResolvedValue({ ...stored, folderId: "a" });
+    tx.file.findMany.mockResolvedValue([]);
+    tx.file.update.mockResolvedValue({ ...stored, folderId: "b" });
+    await service.update("f", { folderId: "b" }, TOKEN);
+    expect(sums()).toEqual([
+      ["a", -10],
+      ["b", 10],
+    ]);
+  });
+
+  it("takes the size back when deleting", async () => {
+    tx.file.findFirst.mockResolvedValue({ ...stored, folderId: "d" });
+    await service.remove("f", TOKEN);
+    expect(sums()).toEqual([
+      ["d", -10],
+      [-10, "p"],
+    ]);
   });
 });

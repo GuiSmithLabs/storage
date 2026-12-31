@@ -1,7 +1,7 @@
 -include .env
 export
 
-.PHONY: dev-up dev-restart dev-migrate dev-logs build push pull up migrate restart down psql bkp bkp-check lint test
+.PHONY: dev-up dev-restart dev-migrate dev-logs build push pull up migrate restart down psql recalc-sizes bkp bkp-check lint test
 
 # Desenvolvimento
 dev-up:
@@ -41,6 +41,10 @@ down:
 # Banco e backup
 psql:
 	docker exec -it storage-db psql -U $$POSTGRES_USER -d $$POSTGRES_DB
+# Refaz os totais de tamanho se algo mexer no banco por fora da API
+recalc-sizes:
+	(echo "LOCK TABLE projects, folders, files IN EXCLUSIVE MODE;"; cat api/prisma/recalculate-sizes.sql) | \
+		docker exec -i storage-db psql -v ON_ERROR_STOP=1 --single-transaction -U $$POSTGRES_USER -d $$POSTGRES_DB
 bkp:
 	bash scripts/backup.sh "$(BKP_DIR)"
 bkp-check:

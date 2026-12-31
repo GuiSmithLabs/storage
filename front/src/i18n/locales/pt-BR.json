@@ -129,7 +129,8 @@
       "name": "Nome",
       "description": "Descrição",
       "active": "Status",
-      "createdAt": "Criada em"
+      "createdAt": "Criada em",
+      "size": "Espaço usado"
     },
     "active": "Ativa",
     "inactive": "Inativa",
@@ -137,7 +138,8 @@
       "name": "Nome",
       "description": "Descrição",
       "maxFileSizeMb": "Tamanho máximo por arquivo (MB)",
-      "active": "Aplicação ativa"
+      "active": "Aplicação ativa",
+      "usedSpace": "Espaço usado: {{size}}"
     },
     "errors": {
       "genericError": "Não foi possível salvar. Tente novamente.",
@@ -212,6 +214,7 @@
     },
     "openInNewTab": "Abrir em outra aba",
     "noPreview": "Sem pré-visualização para este tipo de arquivo.",
-    "actionOn": "{{action}}: {{name}}"
+    "actionOn": "{{action}}: {{name}}",
+    "totalSize": "Tamanho total: {{size}}"
   }
 }

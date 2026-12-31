@@ -13,6 +13,11 @@ import {
   paginateOutput,
 } from "../../common/utils/pagination.utils.js";
 import { scopeProject } from "../../common/utils/project-scope.utils.js";
+import {
+  addToFolders,
+  addToProject,
+  lockProject,
+} from "../../common/utils/size.utils.js";
 import { PrismaService } from "../../database/prisma.service.js";
 import type { File, Prisma } from "../../generated/prisma/client.js";
 import { AuditService } from "../audit/audit.service.js";
@@ -86,6 +91,7 @@ export class FileService {
 
     try {
       return await this.prisma.$transaction(async (tx) => {
+        await lockProject(tx, projectId);
         const project = await tx.project.findUnique({
           where: { id: projectId },
         });
@@ -112,6 +118,8 @@ export class FileService {
             size: content.size,
           },
         });
+        await addToFolders(tx, folderId, file.size);
+        await addToProject(tx, projectId, file.size);
         await this.audit.record(tx, actor, this.entry("CREATE", file));
         await this.disk.store(content.path, file);
         stored = this.disk.path(file);
@@ -126,7 +134,7 @@ export class FileService {
 
   update(id: string, data: UpdateFileDto, actor: Actor) {
     return this.prisma.$transaction(async (tx) => {
-      const before = await this.get(tx, id, actor);
+      const before = await this.getLocked(tx, id, actor);
       const changes = diffChanges(before, data, ["name", "folderId"]);
       if (Object.keys(changes).length === 0) return this.present(before);
 
@@ -145,6 +153,10 @@ export class FileService {
         where: { id },
         data: { name, folderId },
       });
+      if (folderId !== before.folderId) {
+        await addToFolders(tx, before.folderId, -before.size);
+        await addToFolders(tx, folderId, before.size);
+      }
       await this.audit.record(tx, actor, {
         ...this.entry("UPDATE", file),
         changes: diffChanges(before, file, ["name", "folderId"]),
@@ -155,8 +167,10 @@ export class FileService {
 
   async remove(id: string, actor: Actor): Promise<void> {
     const file = await this.prisma.$transaction(async (tx) => {
-      const found = await this.get(tx, id, actor);
+      const found = await this.getLocked(tx, id, actor);
       await tx.file.delete({ where: { id } });
+      await addToFolders(tx, found.folderId, -found.size);
+      await addToProject(tx, found.projectId, -found.size);
       await this.audit.record(tx, actor, this.entry("DELETE", found));
       return found;
     });
@@ -177,6 +191,17 @@ export class FileService {
     });
     if (!file) throw new NotFoundException();
     return file;
+  }
+
+  // Lê de novo depois de travar: outra mudança pode ter terminado nesse meio tempo
+  private async getLocked(
+    db: Prisma.TransactionClient,
+    id: string,
+    actor: Actor,
+  ) {
+    const { projectId } = await this.get(db, id, actor);
+    await lockProject(db, projectId);
+    return this.get(db, id, actor);
   }
 
   // Uma consulta só: a mesma pasta pode ter centenas de "image.png"

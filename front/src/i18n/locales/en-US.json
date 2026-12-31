@@ -129,7 +129,8 @@
       "name": "Name",
       "description": "Description",
       "active": "Status",
-      "createdAt": "Created at"
+      "createdAt": "Created at",
+      "size": "Used space"
     },
     "active": "Active",
     "inactive": "Inactive",
@@ -137,7 +138,8 @@
       "name": "Name",
       "description": "Description",
       "maxFileSizeMb": "Maximum file size (MB)",
-      "active": "Active application"
+      "active": "Active application",
+      "usedSpace": "Used space: {{size}}"
     },
     "errors": {
       "genericError": "Could not save. Try again.",
@@ -212,6 +214,7 @@
     },
     "openInNewTab": "Open in a new tab",
     "noPreview": "No preview for this file type.",
-    "actionOn": "{{action}}: {{name}}"
+    "actionOn": "{{action}}: {{name}}",
+    "totalSize": "Total size: {{size}}"
   }
 }

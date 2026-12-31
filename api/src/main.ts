@@ -1,12 +1,18 @@
 import { ValidationPipe, VersioningType } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { NestFactory } from "@nestjs/core";
+import type { NestExpressApplication } from "@nestjs/platform-express";
 import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
 import { AppModule } from "./app.module.js";
 import { JWT_AUTH, PROJECT_TOKEN_AUTH } from "./common/guards/auth-mode.js";
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
+
+  // Os totais de tamanho são BigInt no banco, que o JSON não sabe escrever sozinho
+  app.set("json replacer", (_key: string, value: unknown) =>
+    typeof value === "bigint" ? Number(value) : value,
+  );
 
   app.enableVersioning({ type: VersioningType.URI });
   app.enableShutdownHooks();

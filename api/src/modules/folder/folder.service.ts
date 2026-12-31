@@ -11,6 +11,7 @@ import {
   paginateOutput,
 } from "../../common/utils/pagination.utils.js";
 import { scopeProject } from "../../common/utils/project-scope.utils.js";
+import { addToFolders, lockProject } from "../../common/utils/size.utils.js";
 import { PrismaService } from "../../database/prisma.service.js";
 import type { Prisma } from "../../generated/prisma/client.js";
 import { AuditService } from "../audit/audit.service.js";
@@ -21,9 +22,6 @@ import type {
 } from "./folder.dto.js";
 
 type Db = Prisma.TransactionClient;
-
-// Duas mudanças simultâneas não podem formar um ciclo nem repetir um nome
-const SERIALIZABLE = { isolationLevel: "Serializable" } as const;
 
 @Injectable()
 export class FolderService {
@@ -57,10 +55,9 @@ export class FolderService {
     const projectId = scopeProject(actor, data.projectId);
     const parentId = data.parentId ?? null;
 
-    return this.transaction(async (tx) => {
-      if (!(await tx.project.findUnique({ where: { id: projectId } }))) {
-        throw new NotFoundException();
-      }
+    // A trava da aplicação também impede que mudanças simultâneas formem ciclo ou repitam nome
+    return this.prisma.$transaction(async (tx) => {
+      if (!(await lockProject(tx, projectId))) throw new NotFoundException();
       await this.assertFolder(tx, projectId, parentId);
       await this.assertNameIsFree(tx, projectId, parentId, data.name);
 
@@ -73,8 +70,8 @@ export class FolderService {
   }
 
   update(id: string, data: UpdateFolderDto, actor: Actor) {
-    return this.transaction(async (tx) => {
-      const before = await this.get(tx, id, actor);
+    return this.prisma.$transaction(async (tx) => {
+      const before = await this.getLocked(tx, id, actor);
       const changes = diffChanges(before, data, ["name", "parentId"]);
       if (Object.keys(changes).length === 0) return before;
 
@@ -84,7 +81,7 @@ export class FolderService {
       if (changes.parentId) {
         await this.assertFolder(tx, before.projectId, parentId);
         const chain = await this.ancestors(tx, parentId);
-        if (chain.some((folder) => folder.id === id)) {
+        if (chain.some((folder) => folder.id === before.id)) {
           throw new BadRequestException("A folder cannot be moved into itself");
         }
       }
@@ -94,6 +91,10 @@ export class FolderService {
         where: { id },
         data: { name, parentId },
       });
+      if (changes.parentId) {
+        await addToFolders(tx, before.parentId, -before.size);
+        await addToFolders(tx, parentId, before.size);
+      }
       await this.audit.record(tx, actor, {
         ...this.entry("UPDATE", folder),
         changes,
@@ -103,8 +104,8 @@ export class FolderService {
   }
 
   async remove(id: string, actor: Actor): Promise<void> {
-    await this.transaction(async (tx) => {
-      const folder = await this.get(tx, id, actor);
+    await this.prisma.$transaction(async (tx) => {
+      const folder = await this.getLocked(tx, id, actor);
       const [folders, files] = await Promise.all([
         tx.folder.count({ where: { parentId: id } }),
         tx.file.count({ where: { folderId: id } }),
@@ -115,18 +116,6 @@ export class FolderService {
       await tx.folder.delete({ where: { id } });
       await this.audit.record(tx, actor, this.entry("DELETE", folder));
     });
-  }
-
-  private async transaction<T>(run: (tx: Db) => Promise<T>): Promise<T> {
-    try {
-      return await this.prisma.$transaction(run, SERIALIZABLE);
-    } catch (error) {
-      // P2034: outra mudança na árvore venceu a disputa
-      if ((error as { code?: string }).code !== "P2034") throw error;
-      throw new ConflictException(
-        "The folders changed at the same time, try again",
-      );
-    }
   }
 
   // Pasta de destino precisa existir na mesma aplicação; null é a raiz
@@ -145,6 +134,13 @@ export class FolderService {
     });
     if (!folder) throw new NotFoundException();
     return folder;
+  }
+
+  // Lê de novo depois de travar: outra mudança pode ter terminado nesse meio tempo
+  private async getLocked(db: Db, id: string, actor: Actor) {
+    const { projectId } = await this.get(db, id, actor);
+    await lockProject(db, projectId);
+    return this.get(db, id, actor);
   }
 
   private async ancestors(db: Db, parentId: string | null) {

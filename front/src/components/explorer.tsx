@@ -24,6 +24,7 @@ import type { Project } from "@/clients/project-client/project-client";
 import { useExplorerActions } from "@/hooks/use-explorer-actions/use-explorer-actions";
 import { useFolderContent } from "@/hooks/use-folder-content/use-folder-content";
 import type { useUploads } from "@/hooks/use-uploads/use-uploads";
+import { formatSize } from "@/lib/format-size/format-size";
 import { ROUTES } from "@/lib/routes/routes";
 import { ConfirmDialog } from "./confirm-dialog";
 import { EntriesTable } from "./entries-table";
@@ -44,7 +45,7 @@ interface ExplorerProps {
 }
 
 export function Explorer({ project, folder, uploads }: ExplorerProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const folderId = folder?.id ?? null;
   const content = useFolderContent(project.id, folderId);
   const actions = useExplorerActions(content.reload);
@@ -171,6 +172,11 @@ export function Explorer({ project, folder, uploads }: ExplorerProps) {
   ];
 
   const empty = content.folders.length === 0 && content.files.length === 0;
+  // A listagem traz tudo deste lugar, então a soma dela é o total e acompanha cada mudança
+  const totalSize = [...content.folders, ...content.files].reduce(
+    (sum, item) => sum + item.size,
+    0,
+  );
 
   return (
     <>
@@ -184,9 +190,16 @@ export function Explorer({ project, folder, uploads }: ExplorerProps) {
           mb: 3,
         }}
       >
-        <Typography variant="h4" component="h1" sx={{ overflowWrap: "anywhere" }}>
-          {folder?.name ?? project.name}
-        </Typography>
+        <Box sx={{ minWidth: 0 }}>
+          <Typography variant="h4" component="h1" sx={{ overflowWrap: "anywhere" }}>
+            {folder?.name ?? project.name}
+          </Typography>
+          {!content.loading && !content.failed && (
+            <Typography variant="body2" color="text.secondary">
+              {t("explorer.totalSize", { size: formatSize(totalSize, i18n.language) })}
+            </Typography>
+          )}
+        </Box>
         <Box sx={{ display: "flex", alignItems: "center", gap: 1, flexWrap: "wrap" }}>
           <RefreshButton onRefresh={content.reload} loading={content.refreshing} />
           <Button startIcon={<CreateNewFolderIcon />} onClick={() => setCreating(true)}>

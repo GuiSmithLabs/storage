@@ -29,6 +29,8 @@ model Project {
   description   String?  @db.VarChar(500)
   active        Boolean  @default(true)
   maxFileSizeMb Int      @default(10) @map("max_file_size_mb")
+  // Total em bytes de todos os arquivos, mantido pela API (size.utils)
+  size          BigInt   @default(0)
   createdAt     DateTime @default(now()) @map("created_at")
   updatedAt     DateTime @updatedAt @map("updated_at")
   tokens        Token[]
@@ -63,6 +65,8 @@ model Folder {
   parentId  String?  @map("parent_id") @db.Uuid
   parent    Folder?  @relation("FolderTree", fields: [parentId], references: [id], onDelete: Restrict)
   children  Folder[] @relation("FolderTree")
+  // Total em bytes dos arquivos da pasta e das subpastas, mantido pela API (size.utils)
+  size      BigInt   @default(0)
   files     File[]
   name      String   @db.VarChar(255)
   createdAt DateTime @default(now()) @map("created_at")

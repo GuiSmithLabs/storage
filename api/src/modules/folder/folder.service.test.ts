@@ -21,11 +21,14 @@ const folder = (id: string, parentId: string | null = null, name = id) => ({
   name,
   parentId,
   projectId: "p",
+  size: 0n,
 });
 
 describe("FolderService", () => {
   const fn = () => jest.fn<(args: any) => Promise<any>>();
   const tx = {
+    $queryRaw: fn(),
+    $executeRaw: fn(),
     project: { findUnique: fn() },
     folder: {
       findMany: fn(),
@@ -43,6 +46,7 @@ describe("FolderService", () => {
 
   beforeEach(async () => {
     jest.resetAllMocks();
+    tx.$queryRaw.mockResolvedValue([{ id: "p" }]);
     const moduleRef = await Test.createTestingModule({
       providers: [
         FolderService,
@@ -79,7 +83,6 @@ describe("FolderService", () => {
   });
 
   it("creates and records who did it", async () => {
-    tx.project.findUnique.mockResolvedValue({ id: "p" });
     tx.folder.findFirst.mockResolvedValue(null);
     tx.folder.create.mockResolvedValue(folder("a"));
     await service.create({ name: "a" }, TOKEN);
@@ -91,7 +94,6 @@ describe("FolderService", () => {
   });
 
   it("refuses a repeated name in the same place", async () => {
-    tx.project.findUnique.mockResolvedValue({ id: "p" });
     tx.folder.findFirst.mockResolvedValue(folder("a"));
     await expect(service.create({ name: "a" }, TOKEN)).rejects.toBeInstanceOf(
       ConflictException,
@@ -104,6 +106,7 @@ describe("FolderService", () => {
   ])("refuses to move a folder into %s", async (_label, target) => {
     tx.folder.findFirst
       .mockResolvedValueOnce(folder("a"))
+      .mockResolvedValueOnce(folder("a"))
       .mockResolvedValue(folder(target));
     tx.folder.findUnique
       .mockResolvedValueOnce(folder(target, target === "a" ? null : "a"))
@@ -114,8 +117,18 @@ describe("FolderService", () => {
     expect(tx.folder.update).not.toHaveBeenCalled();
   });
 
+  it("refuses the cycle when the id comes in another case", async () => {
+    tx.folder.findFirst.mockResolvedValue(folder("a"));
+    tx.folder.findUnique.mockResolvedValueOnce(folder("a"));
+    await expect(
+      service.update("A", { parentId: "a" }, USER),
+    ).rejects.toBeInstanceOf(BadRequestException);
+    expect(tx.folder.update).not.toHaveBeenCalled();
+  });
+
   it("renames and records the change", async () => {
     tx.folder.findFirst
+      .mockResolvedValueOnce(folder("a"))
       .mockResolvedValueOnce(folder("a"))
       .mockResolvedValue(null);
     tx.folder.update.mockResolvedValue(folder("a", null, "new"));
@@ -163,11 +176,28 @@ describe("FolderService", () => {
     });
   });
 
-  it("answers conflict when another change wins the race", async () => {
-    (service as any).prisma.$transaction = () =>
-      Promise.reject({ code: "P2034" });
-    await expect(service.remove("a", USER)).rejects.toBeInstanceOf(
-      ConflictException,
+  it("moves the folder total from the old parents to the new ones", async () => {
+    const moved = { ...folder("a", "old"), size: 30n };
+    tx.folder.findFirst
+      .mockResolvedValueOnce(moved)
+      .mockResolvedValueOnce(moved)
+      .mockResolvedValueOnce(folder("new"))
+      .mockResolvedValue(null);
+    tx.folder.findUnique.mockResolvedValue(folder("new"));
+    tx.folder.update.mockResolvedValue(folder("a", "new"));
+    await service.update("a", { parentId: "new" }, USER);
+    expect(
+      tx.$executeRaw.mock.calls.map((call: any[]) => call.slice(1)),
+    ).toEqual([
+      ["old", -30n],
+      ["new", 30n],
+    ]);
+  });
+
+  it("refuses to create in an application that does not exist", async () => {
+    tx.$queryRaw.mockResolvedValue([]);
+    await expect(service.create({ name: "a" }, TOKEN)).rejects.toBeInstanceOf(
+      NotFoundException,
     );
   });
 });
