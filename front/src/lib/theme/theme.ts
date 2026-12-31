@@ -4,14 +4,14 @@ import { createTheme } from "@mui/material/styles";
 
 // Visual "Sidebar clássica" (dark), escolhido entre as opções de design
 const colors = {
-  background: "#0d1117",
-  surface: "#151b23",
-  surfaceHover: "#1f2733",
-  border: "#262f3b",
-  text: "#e6edf3",
-  textMuted: "#9aa7b6",
-  primary: "#4c8dff",
-  onPrimary: "#08101c",
+  background: "#0a100e",
+  surface: "#121b18",
+  surfaceHover: "#1f2d27",
+  border: "#1f2d27",
+  text: "#e4f2ec",
+  textMuted: "#93aca1",
+  primary: "#2fce8f",
+  onPrimary: "#04160e",
   success: "#3fb980",
 };
 

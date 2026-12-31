@@ -15,11 +15,11 @@ import ListItemText from "@mui/material/ListItemText";
 import Typography from "@mui/material/Typography";
 import LogoutIcon from "@mui/icons-material/Logout";
 import MenuIcon from "@mui/icons-material/Menu";
-import StorageIcon from "@mui/icons-material/Storage";
 import FolderOpenIcon from "@mui/icons-material/FolderOpen";
 import InsertDriveFileIcon from "@mui/icons-material/InsertDriveFile";
 import PeopleIcon from "@mui/icons-material/People";
 import { useTranslation } from "react-i18next";
+import { StorageLogo } from "@/components/storage-logo";
 import { useLogout } from "@/hooks/use-logout/use-logout";
 import { useSession } from "@/hooks/use-session/use-session";
 import { ROUTES } from "@/lib/routes/routes";
@@ -53,7 +53,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const sidebar = (
     <Box sx={{ display: "flex", flexDirection: "column", height: "100%", p: 2, gap: 2.5 }}>
       <Box sx={{ display: "flex", alignItems: "center", gap: 1.25, px: 1 }}>
-        <StorageIcon color="primary" />
+        <StorageLogo color="primary" />
         <Typography variant="h6" component="span" sx={{ fontWeight: 700 }}>
           {t("app.name")}
         </Typography>
