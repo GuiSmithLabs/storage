@@ -1,0 +1,17 @@
+dist
+node_modules
+src/generated
+
+.git
+.gitignore
+.dockerignore
+
+README.md
+
+.env
+.env.*
+!.env.example
+
+npm-debug.log*
+.vscode
+.idea

@@ -1,0 +1,59 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           String    @id @default(uuid()) @db.Uuid
+  active       Boolean   @default(true)
+  name         String    @db.VarChar(255)
+  email        String    @unique
+  password     String
+  language     String    @default("pt-BR") @db.VarChar(5)
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+  lastLoggedAt DateTime? @map("last_logged_at")
+
+  @@map("users")
+}
+
+enum AuditAction {
+  CREATE
+  UPDATE
+  DELETE
+
+  @@map("audit_action")
+}
+
+enum ActorType {
+  USER
+  TOKEN
+  SYSTEM
+
+  @@map("actor_type")
+}
+
+// Sem chaves estrangeiras de propósito: o histórico sobrevive ao que foi excluído
+model AuditLog {
+  id         String      @id @default(uuid()) @db.Uuid
+  action     AuditAction
+  entityType String      @map("entity_type") @db.VarChar(30)
+  entityId   String      @map("entity_id") @db.Uuid
+  entityName String      @map("entity_name")
+  projectId  String?     @map("project_id") @db.Uuid
+  actorType  ActorType   @map("actor_type")
+  actorId    String?     @map("actor_id") @db.Uuid
+  actorName  String      @map("actor_name")
+  changes    Json?
+  createdAt  DateTime    @default(now()) @map("created_at")
+
+  @@index([entityType, entityId, createdAt])
+  @@index([projectId, createdAt])
+  @@map("audit_logs")
+}

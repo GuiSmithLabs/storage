@@ -1,0 +1,106 @@
+{
+  "app": {
+    "name": "Storage"
+  },
+  "nav": {
+    "breadcrumbs": "Navegação",
+    "menu": "Menu",
+    "users": "Usuários",
+    "history": "Histórico"
+  },
+  "login": {
+    "title": "Entrar",
+    "subtitle": "Acesse o painel do Storage",
+    "email": "E-mail",
+    "password": "Senha",
+    "submit": "Entrar",
+    "submitting": "Entrando...",
+    "invalidCredentials": "E-mail ou senha inválidos.",
+    "genericError": "Não foi possível entrar. Tente novamente."
+  },
+  "shell": {
+    "logout": "Sair",
+    "openMenu": "Abrir menu",
+    "switchToEnglish": "Mudar para inglês (Estados Unidos)",
+    "switchToPortuguese": "Mudar para português (Brasil)"
+  },
+  "common": {
+    "loading": "Carregando...",
+    "newBreadcrumb": "Novo",
+    "editBreadcrumb": "Editar",
+    "detailBreadcrumb": "Detalhe",
+    "project": "Projeto",
+    "active": "Ativo",
+    "inactive": "Inativo",
+    "save": "Salvar",
+    "saving": "Salvando...",
+    "cancel": "Cancelar",
+    "back": "Voltar",
+    "refresh": "Atualizar",
+    "columns": "Colunas",
+    "filters": "Filtros"
+  },
+  "users": {
+    "title": "Usuários",
+    "new": "Novo usuário",
+    "newTitle": "Novo usuário",
+    "editTitle": "Editar usuário",
+    "columns": {
+      "name": "Nome",
+      "email": "E-mail",
+      "active": "Status",
+      "lastLoggedAt": "Último acesso",
+      "createdAt": "Criado em",
+      "updatedAt": "Atualizado em"
+    },
+    "active": "Ativo",
+    "inactive": "Inativo",
+    "never": "Nunca",
+    "form": {
+      "name": "Nome",
+      "email": "E-mail",
+      "password": "Senha",
+      "passwordHelpNew": "Mínimo de 6 caracteres.",
+      "passwordHelpEdit": "Deixe em branco para manter a senha atual.",
+      "save": "Salvar",
+      "saving": "Salvando...",
+      "cancel": "Cancelar",
+      "active": "Usuário ativo"
+    },
+    "errors": {
+      "emailInUse": "Este e-mail já está em uso por outro usuário.",
+      "genericError": "Não foi possível salvar. Tente novamente.",
+      "loadFailed": "Não foi possível carregar os usuários.",
+      "notFound": "Usuário não encontrado."
+    }
+  },
+  "history": {
+    "title": "Histórico",
+    "view": "Ver histórico",
+    "empty": "Nada registrado até agora.",
+    "loadFailed": "Não foi possível carregar o histórico.",
+    "actions": {
+      "CREATE": "Criação",
+      "UPDATE": "Edição",
+      "DELETE": "Exclusão"
+    },
+    "actors": {
+      "USER": "Usuário {{name}}",
+      "TOKEN": "Token {{name}}",
+      "SYSTEM": "Sistema"
+    },
+    "fields": {
+      "name": "Nome",
+      "email": "E-mail",
+      "language": "Idioma",
+      "active": "Ativo",
+      "password": "Senha alterada"
+    },
+    "values": {
+      "true": "Sim",
+      "false": "Não",
+      "pt-BR": "Português",
+      "en-US": "Inglês"
+    }
+  }
+}

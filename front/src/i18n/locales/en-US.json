@@ -1,0 +1,106 @@
+{
+  "app": {
+    "name": "Storage"
+  },
+  "nav": {
+    "breadcrumbs": "Navigation",
+    "menu": "Menu",
+    "users": "Users",
+    "history": "History"
+  },
+  "login": {
+    "title": "Sign in",
+    "subtitle": "Sign in to the Storage panel",
+    "email": "E-mail",
+    "password": "Password",
+    "submit": "Sign in",
+    "submitting": "Signing in...",
+    "invalidCredentials": "Invalid e-mail or password.",
+    "genericError": "Could not sign in. Please try again."
+  },
+  "shell": {
+    "logout": "Sign out",
+    "openMenu": "Open menu",
+    "switchToEnglish": "Switch to English (US)",
+    "switchToPortuguese": "Switch to Portuguese (Brazil)"
+  },
+  "common": {
+    "loading": "Loading...",
+    "newBreadcrumb": "New",
+    "editBreadcrumb": "Edit",
+    "detailBreadcrumb": "Details",
+    "project": "Project",
+    "active": "Active",
+    "inactive": "Inactive",
+    "save": "Save",
+    "saving": "Saving...",
+    "cancel": "Cancel",
+    "back": "Back",
+    "refresh": "Refresh",
+    "columns": "Columns",
+    "filters": "Filters"
+  },
+  "users": {
+    "title": "Users",
+    "new": "New user",
+    "newTitle": "New user",
+    "editTitle": "Edit user",
+    "columns": {
+      "name": "Name",
+      "email": "E-mail",
+      "active": "Status",
+      "lastLoggedAt": "Last login",
+      "createdAt": "Created at",
+      "updatedAt": "Updated at"
+    },
+    "active": "Active",
+    "inactive": "Inactive",
+    "never": "Never",
+    "form": {
+      "name": "Name",
+      "email": "E-mail",
+      "password": "Password",
+      "passwordHelpNew": "At least 6 characters.",
+      "passwordHelpEdit": "Leave blank to keep the current password.",
+      "save": "Save",
+      "saving": "Saving...",
+      "cancel": "Cancel",
+      "active": "Active user"
+    },
+    "errors": {
+      "emailInUse": "This e-mail is already used by another user.",
+      "genericError": "Could not save. Please try again.",
+      "loadFailed": "Could not load users.",
+      "notFound": "User not found."
+    }
+  },
+  "history": {
+    "title": "History",
+    "view": "View history",
+    "empty": "Nothing recorded yet.",
+    "loadFailed": "Could not load the history.",
+    "actions": {
+      "CREATE": "Created",
+      "UPDATE": "Updated",
+      "DELETE": "Deleted"
+    },
+    "actors": {
+      "USER": "User {{name}}",
+      "TOKEN": "Token {{name}}",
+      "SYSTEM": "System"
+    },
+    "fields": {
+      "name": "Name",
+      "email": "E-mail",
+      "language": "Language",
+      "active": "Active",
+      "password": "Password changed"
+    },
+    "values": {
+      "true": "Yes",
+      "false": "No",
+      "pt-BR": "Portuguese",
+      "en-US": "English"
+    }
+  }
+}
