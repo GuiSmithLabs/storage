@@ -1,0 +1,16 @@
+node_modules/
+dist/
+out/
+.next/
+coverage/
+**/src/generated/
+*.tsbuildinfo
+*.log
+.env
+.env.*
+!.env.example
+.claude/
+/bkp
+# A pasta de arquivos existe no repositório, o conteúdo não
+uploads/*
+!uploads/.gitkeep

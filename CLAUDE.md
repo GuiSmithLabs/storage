@@ -1,0 +1,17 @@
+# Storage
+
+Serviço de arquivos para aplicações. API NestJS em `api/`, painel Next.js estático em `front/`, um repositório só.
+Planos: `docs/plano.md` e `docs/fase-*.md`.
+
+## Regras
+- Mesmo padrão de código do projeto `notifier`.
+- Sem perfis nem permissões: só os guards `@Auth(AuthMode.ADMIN | PROJECT | ANY)` em cada controller.
+- Toda criação, edição e exclusão grava auditoria na mesma transação. Nunca gravar senha, token ou hash.
+- Textos da interface sempre em pt-BR e en-US (i18next).
+- Git Flow (`develop`, `feature/*`), Conventional Commits. Nunca fazer `git push`.
+
+## Conferir
+- `make dev-up`: painel em http://localhost:3022, API em http://localhost:3021 (Swagger em `/docs`).
+- `make lint` e `make test`; `npm run build` em `api/` e `front/`.
+- Mudança visual: capturar as telas com Playwright (Chromium) no ambiente dev e olhar as imagens,
+  em largura de computador e de celular. Playwright é só conferência, sem testes de UI no projeto.
