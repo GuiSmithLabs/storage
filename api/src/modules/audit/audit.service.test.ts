@@ -42,6 +42,24 @@ describe("AuditService", () => {
     });
   });
 
+  it("records nothing for an update that changed nothing", async () => {
+    const create = jest.fn<(args: any) => Promise<any>>();
+
+    await service.record(
+      { auditLog: { create } } as any,
+      { type: "USER", id: "u1", name: "Admin" },
+      {
+        action: "UPDATE",
+        entityType: "user",
+        entityId: "u2",
+        entityName: "A",
+        changes: {},
+      },
+    );
+
+    expect(create).not.toHaveBeenCalled();
+  });
+
   it("lists a record history, newest first", async () => {
     prisma.auditLog.findMany.mockResolvedValueOnce([{ id: "1" }]);
     prisma.auditLog.count.mockResolvedValueOnce(1);

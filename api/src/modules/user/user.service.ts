@@ -170,7 +170,17 @@ export class UserService {
 
       const updatedUser = await tx.user.update({
         where: { id },
-        data: userData,
+        data: {
+          name: userData.name,
+          email: userData.email,
+          language: userData.language,
+          password: userData.password,
+          active: userData.active,
+          // Sem mudança, a data de atualização também fica como estava
+          updatedAt: Object.keys(changes).length
+            ? undefined
+            : existingUser.updatedAt,
+        },
         select: this.select,
       });
 

@@ -27,6 +27,14 @@ export class AuditService {
     actor: Actor,
     entry: AuditEntry,
   ): Promise<void> {
+    // Salvar sem mudar nada não é uma edição
+    if (
+      entry.action === "UPDATE" &&
+      entry.changes &&
+      Object.keys(entry.changes).length === 0
+    ) {
+      return;
+    }
     await tx.auditLog.create({
       data: {
         ...entry,

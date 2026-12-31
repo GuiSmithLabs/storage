@@ -188,6 +188,20 @@ describe("UserService", () => {
       expect(JSON.stringify(entry)).not.toContain("secret-value");
     });
 
+    it("keeps the update date when nothing changed", async () => {
+      const updatedAt = new Date("2026-01-01T10:00:00Z");
+      tx.user.findUnique.mockResolvedValueOnce({
+        id: USER_ID,
+        name: "Same",
+        updatedAt,
+      });
+      tx.user.update.mockResolvedValueOnce({ id: USER_ID, name: "Same" });
+
+      await service.update(USER_ID, { name: "Same" }, ACTOR);
+
+      expect(tx.user.update.mock.calls[0][0].data.updatedAt).toBe(updatedAt);
+    });
+
     it("refuses to deactivate the logged user", async () => {
       tx.user.findUnique.mockResolvedValueOnce({ id: "admin-id" });
 
