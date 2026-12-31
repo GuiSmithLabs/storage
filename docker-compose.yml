@@ -65,6 +65,7 @@ services:
       - "127.0.0.1:${WEB_PORT}:80"
     environment:
       API_UPSTREAM: http://storage-api:3000
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-100}
     depends_on:
       storage-api:
         condition: service_healthy

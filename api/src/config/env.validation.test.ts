@@ -2,6 +2,7 @@ import { envValidationSchema } from "./env.validation.js";
 
 const valid = {
   DATABASE_URL: "postgresql://u:p@localhost:5432/db",
+  PUBLIC_URL: "https://storage.example.com",
   JWT_SECRET_KEY: "a".repeat(64),
   USER_NAME: "Admin",
   USER_EMAIL: "admin@example.com",
@@ -23,7 +24,7 @@ describe("envValidationSchema", () => {
     expect(value.USER_EMAIL).toBe("admin@example.com");
   });
 
-  it.each(["DATABASE_URL", "JWT_SECRET_KEY", "USER_EMAIL"])(
+  it.each(["DATABASE_URL", "PUBLIC_URL", "JWT_SECRET_KEY", "USER_EMAIL"])(
     "requires %s",
     (key) => {
       const { [key as keyof typeof valid]: _omitted, ...rest } = valid;

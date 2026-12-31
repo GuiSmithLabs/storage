@@ -12,6 +12,8 @@ import { HealthModule } from "./modules/health/health.module.js";
 import { UserModule } from "./modules/user/user.module.js";
 import { ProjectModule } from "./modules/project/project.module.js";
 import { TokenModule } from "./modules/token/token.module.js";
+import { FolderModule } from "./modules/folder/folder.module.js";
+import { FileModule } from "./modules/file/file.module.js";
 
 @Module({
   imports: [
@@ -28,6 +30,8 @@ import { TokenModule } from "./modules/token/token.module.js";
     UserModule,
     ProjectModule,
     TokenModule,
+    FolderModule,
+    FileModule,
     BootstrapModule,
   ],
   providers: [JwtStrategy, ProjectTokenStrategy],

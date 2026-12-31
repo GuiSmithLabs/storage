@@ -14,3 +14,15 @@ Serviço de gerenciamento de arquivos para aplicações.
 | `make down` | para tudo |
 | `make psql` / `make bkp BKP_DIR=<dir>` | banco e backup |
 | `make lint` / `make test` | qualidade |
+
+## Uso pela aplicação
+
+Com um token gerado no painel (guardado em `STORAGE_TOKEN`):
+
+```bash
+# envia; a resposta traz "url", o link público do arquivo
+curl -H "Authorization: Bearer $STORAGE_TOKEN" -F "file=@foto.png" http://localhost:3021/v1/files
+```
+
+Pastas em `/v1/folders`, arquivos em `/v1/files` (detalhes no Swagger, em `/docs`). `PUBLIC_URL` define o endereço que
+aparece nos links: em produção, o domínio do painel, que repassa `/files/` para a API.
