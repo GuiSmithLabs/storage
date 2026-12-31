@@ -7,6 +7,9 @@ Planos: `docs/plano.md` e `docs/fase-*.md`.
 - Mesmo padrão de código do projeto `notifier`.
 - Sem perfis nem permissões: só os guards `@Auth(AuthMode.ADMIN | PROJECT | ANY)` em cada controller.
 - Toda criação, edição e exclusão grava auditoria na mesma transação. Nunca gravar senha, token ou hash.
+- Em todo formulário, o switch de ativo/inativo é o primeiro campo.
+- Telas de um registro (editar, histórico) mostram o ID no breadcrumb; o histórico mostra também o tipo,
+  no breadcrumb e no título (nem tudo tem nome).
 - Textos da interface sempre em pt-BR e en-US (i18next).
 - Git Flow (`develop`, `feature/*`), Conventional Commits. Nunca fazer `git push`.
 

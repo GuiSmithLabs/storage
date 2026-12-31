@@ -101,6 +101,9 @@
       "false": "Não",
       "pt-BR": "Português",
       "en-US": "Inglês"
+    },
+    "types": {
+      "user": "Usuário"
     }
   }
 }

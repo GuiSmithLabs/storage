@@ -47,6 +47,19 @@ export function UserForm({ user }: { user?: User }) {
           {t("users.form.cancel")}
         </Button>
       </Box>
+      {user && (
+        <FormControlLabel
+          sx={{ display: "flex", mt: 2 }}
+          control={
+            <Switch
+              checked={active}
+              disabled={session.user?.id === user.id}
+              onChange={(event) => setActive(event.target.checked)}
+            />
+          }
+          label={t("users.form.active")}
+        />
+      )}
       <TextField
         label={t("users.form.name")}
         value={name}
@@ -78,23 +91,11 @@ export function UserForm({ user }: { user?: User }) {
         margin="normal"
       />
       {user && (
-        <>
-          <FormControlLabel
-            control={
-              <Switch
-                checked={active}
-                disabled={session.user?.id === user.id}
-                onChange={(event) => setActive(event.target.checked)}
-              />
-            }
-            label={t("users.form.active")}
-          />
-          <Box>
-            <Button component={NextLink} href={ROUTES.history("user", user.id)}>
-              {t("history.view")}
-            </Button>
-          </Box>
-        </>
+        <Box>
+          <Button component={NextLink} href={ROUTES.history("user", user.id)}>
+            {t("history.view")}
+          </Button>
+        </Box>
       )}
     </Paper>
   );
