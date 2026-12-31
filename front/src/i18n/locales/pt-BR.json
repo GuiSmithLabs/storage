@@ -7,7 +7,8 @@
     "menu": "Menu",
     "users": "Usuários",
     "history": "Histórico",
-    "projects": "Aplicações"
+    "projects": "Aplicações",
+    "files": "Arquivos"
   },
   "login": {
     "title": "Entrar",
@@ -39,7 +40,9 @@
     "back": "Voltar",
     "refresh": "Atualizar",
     "columns": "Colunas",
-    "filters": "Filtros"
+    "filters": "Filtros",
+    "name": "Nome",
+    "close": "Fechar"
   },
   "users": {
     "title": "Usuários",
@@ -98,7 +101,9 @@
       "password": "Senha alterada",
       "description": "Descrição",
       "maxFileSizeMb": "Tamanho máximo (MB)",
-      "revoked": "Revogado"
+      "revoked": "Revogado",
+      "folderId": "Pasta",
+      "parentId": "Pasta"
     },
     "values": {
       "true": "Sim",
@@ -109,8 +114,11 @@
     "types": {
       "user": "Usuário",
       "project": "Aplicação",
-      "token": "Token"
-    }
+      "token": "Token",
+      "folder": "Pasta",
+      "file": "Arquivo"
+    },
+    "root": "Raiz"
   },
   "projects": {
     "title": "Aplicações",
@@ -135,7 +143,8 @@
       "genericError": "Não foi possível salvar. Tente novamente.",
       "loadFailed": "Não foi possível carregar as aplicações.",
       "notFound": "Aplicação não encontrada."
-    }
+    },
+    "viewFiles": "Ver arquivos"
   },
   "tokens": {
     "title": "Tokens",
@@ -160,6 +169,45 @@
       "createdAt": "Criado em",
       "lastUsedAt": "Último uso",
       "actions": "Ações"
+    }
+  },
+  "explorer": {
+    "title": "Arquivos",
+    "chooseProject": "Escolha a aplicação.",
+    "noProjects": "Ainda não há aplicações.",
+    "newFolder": "Nova pasta",
+    "upload": "Enviar arquivos",
+    "uploading": "Enviando {{name}}",
+    "empty": "Pasta vazia. Arraste arquivos para cá ou use \"Enviar arquivos\".",
+    "inactiveProject": "Esta aplicação está inativa: os tokens dela não funcionam, mas os links continuam abrindo.",
+    "rename": "Renomear",
+    "move": "Mover para…",
+    "moveTitle": "Mover \"{{name}}\"",
+    "moveHere": "Mover para cá",
+    "noSubfolders": "Nenhuma pasta aqui dentro.",
+    "delete": "Excluir",
+    "download": "Baixar",
+    "copyLink": "Copiar link público",
+    "linkCopied": "Link copiado",
+    "actionsFor": "Ações de {{name}}",
+    "confirmDeleteTitle": "Excluir \"{{name}}\"?",
+    "confirmDeleteFolder": "Só é possível excluir uma pasta vazia.",
+    "confirmDeleteFile": "O link público deixa de funcionar. Não dá para desfazer.",
+    "columns": {
+      "name": "Nome",
+      "size": "Tamanho",
+      "updatedAt": "Atualizado em",
+      "actions": "Ações"
+    },
+    "errors": {
+      "loadFailed": "Não foi possível carregar o conteúdo.",
+      "placeNotFound": "Aplicação ou pasta não encontrada.",
+      "notEmpty": "Só é possível excluir uma pasta vazia.",
+      "nameInUse": "Já existe uma pasta com este nome aqui.",
+      "tooLarge": "Arquivo maior que o limite desta aplicação.",
+      "gone": "Este item não existe mais.",
+      "uploadFailed": "Não foi possível enviar o arquivo.",
+      "actionFailed": "Não foi possível concluir a ação. Tente novamente."
     }
   }
 }

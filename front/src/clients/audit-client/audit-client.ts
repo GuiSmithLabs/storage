@@ -18,8 +18,11 @@ export interface AuditLogPage {
 }
 
 export const auditClient = {
+  // O histórico de uma aplicação traz também o que aconteceu dentro dela, inclusive exclusões
   list: (entityType: string, entityId: string, page: number) => {
-    const query = new URLSearchParams({ entityType, entityId, page: String(page), size: "20" });
+    const filter: Record<string, string> =
+      entityType === "project" ? { projectId: entityId } : { entityType, entityId };
+    const query = new URLSearchParams({ ...filter, page: String(page), size: "20" });
     return request<AuditLogPage>(`/v1/audit-logs?${query}`);
   },
 };

@@ -89,7 +89,10 @@ export function ProjectForm({ project }: { project?: Project }) {
         margin="normal"
       />
       {project && (
-        <Box>
+        <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
+          <Button component={NextLink} href={ROUTES.browse(project.id)}>
+            {t("projects.viewFiles")}
+          </Button>
           <Button component={NextLink} href={ROUTES.history("project", project.id)}>
             {t("history.view")}
           </Button>

@@ -10,15 +10,17 @@ import DialogTitle from "@mui/material/DialogTitle";
 import TextField from "@mui/material/TextField";
 import { useTranslation } from "react-i18next";
 
-interface TokenNameDialogProps {
+interface NameDialogProps {
   title: string;
+  maxLength?: number;
   initialName?: string;
   onSubmit: (name: string) => void;
   onClose: () => void;
 }
 
 // Montado só quando aberto, então o campo sempre começa com o nome atual
-export function TokenNameDialog({ title, initialName, onSubmit, onClose }: TokenNameDialogProps) {
+export function NameDialog(props: NameDialogProps) {
+  const { title, initialName, onSubmit, onClose, maxLength = 100 } = props;
   const { t } = useTranslation();
   const [name, setName] = useState(initialName ?? "");
 
@@ -34,10 +36,10 @@ export function TokenNameDialog({ title, initialName, onSubmit, onClose }: Token
         <DialogTitle>{title}</DialogTitle>
         <DialogContent>
           <TextField
-            label={t("tokens.name")}
+            label={t("common.name")}
             value={name}
             onChange={(event) => setName(event.target.value)}
-            slotProps={{ htmlInput: { maxLength: 100, pattern: ".*\\S.*" } }}
+            slotProps={{ htmlInput: { maxLength, pattern: ".*\\S.*" } }}
             autoFocus
             required
             fullWidth

@@ -9,8 +9,18 @@ import type { AuditLog } from "@/clients/audit-client/audit-client";
 import { toChangeLines } from "@/lib/audit-changes/audit-changes";
 import { DateTimeWithSeconds } from "./date-time-with-seconds";
 
-export function HistoryList({ logs }: { logs: AuditLog[] }) {
+interface HistoryListProps {
+  logs: AuditLog[];
+  // No histórico de uma aplicação aparecem registros de vários tipos: cada um se identifica
+  showEntity?: boolean;
+}
+
+export function HistoryList({ logs, showEntity }: HistoryListProps) {
   const { t } = useTranslation();
+
+  // Sem pasta, o registro está na raiz da aplicação
+  const place = (field: string, value: string) =>
+    (field === "folderId" || field === "parentId") && value === "-" ? t("history.root") : value;
 
   if (logs.length === 0) {
     return <Typography color="text.secondary">{t("history.empty")}</Typography>;
@@ -29,12 +39,18 @@ export function HistoryList({ logs }: { logs: AuditLog[] }) {
               <DateTimeWithSeconds value={new Date(log.createdAt)} />
             </Typography>
           </Stack>
+          {showEntity && (
+            <Typography variant="body2" sx={{ mt: 1, overflowWrap: "anywhere" }}>
+              {t(`history.types.${log.entityType}`, { defaultValue: log.entityType })}:{" "}
+              {log.entityName} · ID {log.entityId}
+            </Typography>
+          )}
           {toChangeLines(log.changes, (value) =>
             t(`history.values.${value}`, { defaultValue: value }),
           ).map(({ field, from, to }) => (
             <Typography key={field} variant="body2" color="text.secondary" sx={{ mt: 1 }}>
               {t(`history.fields.${field}`, { defaultValue: field })}
-              {field === "password" ? "" : `: ${from} → ${to}`}
+              {field === "password" ? "" : `: ${place(field, from)} → ${place(field, to)}`}
             </Typography>
           ))}
         </Paper>

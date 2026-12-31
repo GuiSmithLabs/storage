@@ -9,6 +9,8 @@ export default function nextConfig(phase: string): NextConfig {
     const apiTarget = process.env.API_PROXY_TARGET ?? "http://localhost:3021";
     return {
       trailingSlash: true,
+      // O proxy de desenvolvimento corta o corpo em 10 MB: os envios vão até o teto da API
+      experimental: { proxyClientMaxBodySize: "1025mb" },
       async rewrites() {
         return [{ source: "/api/:path*", destination: `${apiTarget}/:path*` }];
       },

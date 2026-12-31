@@ -17,6 +17,7 @@ import LogoutIcon from "@mui/icons-material/Logout";
 import MenuIcon from "@mui/icons-material/Menu";
 import StorageIcon from "@mui/icons-material/Storage";
 import FolderOpenIcon from "@mui/icons-material/FolderOpen";
+import InsertDriveFileIcon from "@mui/icons-material/InsertDriveFile";
 import PeopleIcon from "@mui/icons-material/People";
 import { useTranslation } from "react-i18next";
 import { useLogout } from "@/hooks/use-logout/use-logout";
@@ -29,6 +30,7 @@ const SIDEBAR_WIDTH = 232;
 
 const NAV_ITEMS = [
   { href: ROUTES.projects, labelKey: "nav.projects", Icon: FolderOpenIcon },
+  { href: ROUTES.browse(), labelKey: "nav.files", Icon: InsertDriveFileIcon },
   { href: ROUTES.users, labelKey: "nav.users", Icon: PeopleIcon },
 ];
 

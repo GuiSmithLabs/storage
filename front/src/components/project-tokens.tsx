@@ -29,7 +29,7 @@ import { ROUTES } from "@/lib/routes/routes";
 import { ConfirmDialog } from "./confirm-dialog";
 import { CreatedTokenDialog } from "./created-token-dialog";
 import { RefreshButton } from "./refresh-button";
-import { TokenNameDialog } from "./token-name-dialog";
+import { NameDialog } from "./name-dialog";
 
 export function ProjectTokens({ projectId }: { projectId: string }) {
   const { t } = useTranslation();
@@ -151,14 +151,14 @@ export function ProjectTokens({ projectId }: { projectId: string }) {
       )}
 
       {creating && (
-        <TokenNameDialog
+        <NameDialog
           title={t("tokens.generate")}
           onSubmit={(name) => void tokens.create(name)}
           onClose={() => setCreating(false)}
         />
       )}
       {toRename && (
-        <TokenNameDialog
+        <NameDialog
           title={t("tokens.rename")}
           initialName={toRename.name}
           onSubmit={(name) => void tokens.rename(toRename, name)}

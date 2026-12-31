@@ -18,6 +18,20 @@ function historyCrumbs(type: string, id: string): Crumb[] {
   ];
 }
 
+// No explorador a trilha usa nomes, que só a própria tela conhece
+export function browseCrumbs(
+  project: { id: string; name: string } | null,
+  path: { id: string; name: string }[] = [],
+): Crumb[] {
+  const root: Crumb = { labelKey: "nav.files", href: ROUTES.browse() };
+  if (!project) return [root];
+  return [
+    root,
+    { label: project.name, href: ROUTES.browse(project.id) },
+    ...path.map(({ id, name }) => ({ label: name, href: ROUTES.browse(project.id, id) })),
+  ];
+}
+
 // Um item por segmento da URL (ex.: /users/edit/ -> Usuários > Editar)
 export function buildBreadcrumbs(pathname: string, query?: URLSearchParams): Crumb[] {
   const type = query?.get("type");
@@ -25,6 +39,8 @@ export function buildBreadcrumbs(pathname: string, query?: URLSearchParams): Cru
   if (pathname.startsWith("/history") && type && id) return historyCrumbs(type, id);
 
   const segments = pathname.split("/").filter(Boolean);
+  // O explorador desenha a própria trilha
+  if (segments[0] === "browse") return [];
   if (segments.length === 0) return [{ labelKey: "nav.projects", href: ROUTES.home }];
 
   const crumbs: Crumb[] = segments.map((segment, index) => {

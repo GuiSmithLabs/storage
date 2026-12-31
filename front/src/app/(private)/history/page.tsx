@@ -25,7 +25,7 @@ function History() {
   if (!data) return <Alert severity="error">{t("history.loadFailed")}</Alert>;
 
   // Nem todo registro tem nome; quando tem, ajuda a reconhecer
-  const name = data.data[0]?.entityName;
+  const name = data.data.find((log) => log.entityId === id)?.entityName;
 
   return (
     <>
@@ -36,7 +36,7 @@ function History() {
       <Typography color="text.secondary" sx={{ mb: 3, overflowWrap: "anywhere" }}>
         {name ? `${name} · ` : ""}ID {id}
       </Typography>
-      <HistoryList logs={data.data} />
+      <HistoryList logs={data.data} showEntity={type === "project"} />
       {data.meta.lastPage > 1 && (
         <Pagination
           sx={{ mt: 2 }}

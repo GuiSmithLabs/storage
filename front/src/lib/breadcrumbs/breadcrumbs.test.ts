@@ -1,4 +1,4 @@
-import { buildBreadcrumbs } from "./breadcrumbs";
+import { browseCrumbs, buildBreadcrumbs } from "./breadcrumbs";
 
 describe("buildBreadcrumbs", () => {
   it("has one item per translated segment", () => {
@@ -39,5 +39,23 @@ describe("buildBreadcrumbs", () => {
 
   it("keeps untranslated segments as-is", () => {
     expect(buildBreadcrumbs("/unknown/")).toEqual([{ label: "unknown", href: "/unknown/" }]);
+  });
+});
+
+describe("browseCrumbs", () => {
+  it("goes from the file area through the application down to the folder", () => {
+    const crumbs = browseCrumbs({ id: "p", name: "Kanban" }, [{ id: "d", name: "fotos" }]);
+
+    expect(crumbs.map((crumb) => crumb.label ?? crumb.labelKey)).toEqual([
+      "nav.files",
+      "Kanban",
+      "fotos",
+    ]);
+    expect(crumbs[2].href).toBe("/browse/?projectId=p&folderId=d");
+    expect(browseCrumbs(null)).toHaveLength(1);
+  });
+
+  it("is not drawn by the global trail", () => {
+    expect(buildBreadcrumbs("/browse/")).toEqual([]);
   });
 });
