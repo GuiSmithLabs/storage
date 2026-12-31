@@ -115,46 +115,59 @@ export function Explorer({ project, folder, uploads }: ExplorerProps) {
     // O servidor responde como anexo: a aba nova se fecha sozinha e a tela não muda
     onClick: () => window.open(`${file.url}?download=1`, "_blank", "noopener"),
   });
-  const deleteAction = (file: FileEntry): EntryMenuItem => ({
-    labelKey: "explorer.delete",
-    color: "error",
-    icon: <DeleteIcon />,
-    onClick: () => setDeleting({ kind: "file", entry: file }),
-  });
   const copyAction = (file: FileEntry): EntryMenuItem => ({
     labelKey: "explorer.copyLink",
     color: "info",
     icon: <ContentCopyIcon />,
     onClick: () => copyLink(file),
   });
-  // A linha da lista traz o essencial; o resto fica na tela do arquivo
-  const rowActions = (file: FileEntry): EntryMenuItem[] => [
+  // Renomear, mover, histórico e excluir valem para pasta e arquivo
+  const renameAction = (target: Target): EntryMenuItem => ({
+    labelKey: "explorer.rename",
+    color: "warning",
+    icon: <EditIcon />,
+    onClick: () => setRenaming(target),
+  });
+  const moveAction = (target: Target): EntryMenuItem => ({
+    labelKey: "explorer.move",
+    color: "secondary",
+    icon: <DriveFileMoveIcon />,
+    onClick: () => setMoving(target),
+  });
+  const historyAction = ({ kind, entry }: Target): EntryMenuItem => ({
+    labelKey: "history.view",
+    color: "info",
+    icon: <HistoryIcon />,
+    href: ROUTES.history(kind, entry.id),
+  });
+  const deleteAction = (target: Target): EntryMenuItem => ({
+    labelKey: "explorer.delete",
+    color: "error",
+    icon: <DeleteIcon />,
+    onClick: () => setDeleting(target),
+  });
+  const editActions = (target: Target) => [
+    renameAction(target),
+    moveAction(target),
+    historyAction(target),
+  ];
+
+  const folderActions = (folder: Folder): EntryMenuItem[] => {
+    const target: Target = { kind: "folder", entry: folder };
+    return [...editActions(target), deleteAction(target)];
+  };
+  // Na linha do arquivo: o mais usado vira botão e o resto fica nos três pontinhos
+  const fileButtons = (file: FileEntry): EntryMenuItem[] => [
     copyAction(file),
     downloadAction(file),
-    deleteAction(file),
+    deleteAction({ kind: "file", entry: file }),
   ];
+  const fileMenu = (file: FileEntry) => editActions({ kind: "file", entry: file });
   const dialogActions = (file: FileEntry): EntryMenuItem[] => [
     copyAction(file),
     downloadAction(file),
-    {
-      labelKey: "explorer.rename",
-      color: "warning",
-      icon: <EditIcon />,
-      onClick: () => setRenaming({ kind: "file", entry: file }),
-    },
-    {
-      labelKey: "explorer.move",
-      color: "secondary",
-      icon: <DriveFileMoveIcon />,
-      onClick: () => setMoving({ kind: "file", entry: file }),
-    },
-    {
-      labelKey: "history.view",
-      color: "primary",
-      icon: <HistoryIcon />,
-      href: ROUTES.history("file", file.id),
-    },
-    deleteAction(file),
+    ...editActions({ kind: "file", entry: file }),
+    deleteAction({ kind: "file", entry: file }),
   ];
 
   const empty = content.folders.length === 0 && content.files.length === 0;
@@ -251,10 +264,9 @@ export function Explorer({ project, folder, uploads }: ExplorerProps) {
           <EntriesTable
             folders={content.folders}
             files={content.files}
-            onRenameFolder={(entry) => setRenaming({ kind: "folder", entry })}
-            onMoveFolder={(entry) => setMoving({ kind: "folder", entry })}
-            onDeleteFolder={(entry) => setDeleting({ kind: "folder", entry })}
-            fileActions={rowActions}
+            folderActions={folderActions}
+            fileButtons={fileButtons}
+            fileMenu={fileMenu}
             onOpenFile={(file) => {
               // Um erro antigo da listagem não deve reaparecer dentro do arquivo
               actions.dismissError();

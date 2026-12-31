@@ -25,16 +25,40 @@ import { EntryMenu, type EntryMenuItem } from "./entry-menu";
 interface EntriesTableProps {
   folders: Folder[];
   files: FileEntry[];
-  onRenameFolder: (folder: Folder) => void;
-  onMoveFolder: (folder: Folder) => void;
-  onDeleteFolder: (folder: Folder) => void;
+  folderActions: (folder: Folder) => EntryMenuItem[];
   onOpenFile: (file: FileEntry) => void;
-  fileActions: (file: FileEntry) => EntryMenuItem[];
+  fileButtons: (file: FileEntry) => EntryMenuItem[];
+  fileMenu: (file: FileEntry) => EntryMenuItem[];
 }
 
 // Só o essencial no celular: nome e ações
 const wideOnly = { display: { xs: "none", sm: "table-cell" }, whiteSpace: "nowrap" };
 const nameLink = { display: "flex", alignItems: "center", gap: 1.5, textAlign: "left" };
+
+function RowButtons({ name, items }: { name: string; items: EntryMenuItem[] }) {
+  const { t } = useTranslation();
+
+  return items.map((item) => {
+    const button = {
+      size: "small",
+      color: item.color,
+      "aria-label": t("explorer.actionOn", { action: t(item.labelKey), name }),
+    } as const;
+    return (
+      <Tooltip key={item.labelKey} title={t(item.labelKey)}>
+        {item.href ? (
+          <IconButton {...button} component={NextLink} href={item.href}>
+            {item.icon}
+          </IconButton>
+        ) : (
+          <IconButton {...button} onClick={item.onClick}>
+            {item.icon}
+          </IconButton>
+        )}
+      </Tooltip>
+    );
+  });
+}
 
 export function EntriesTable(props: EntriesTableProps) {
   const { folders, files } = props;
@@ -82,18 +106,10 @@ export function EntriesTable(props: EntriesTableProps) {
               <TableCell
                 align="right"
                 sx={{ whiteSpace: "nowrap", cursor: "default" }}
-                // O menu e seus itens agem sozinhos, sem abrir a pasta
+                // Os ícones agem sozinhos, sem abrir a pasta
                 onClick={(event) => event.stopPropagation()}
               >
-                <EntryMenu
-                  name={folder.name}
-                  items={[
-                    { labelKey: "explorer.rename", onClick: () => props.onRenameFolder(folder) },
-                    { labelKey: "explorer.move", onClick: () => props.onMoveFolder(folder) },
-                    { labelKey: "history.view", href: ROUTES.history("folder", folder.id) },
-                    { labelKey: "explorer.delete", onClick: () => props.onDeleteFolder(folder) },
-                  ]}
-                />
+                <RowButtons name={folder.name} items={props.folderActions(folder)} />
               </TableCell>
             </TableRow>
           ))}
@@ -127,24 +143,11 @@ export function EntriesTable(props: EntriesTableProps) {
               <TableCell
                 align="right"
                 sx={{ whiteSpace: "nowrap", cursor: "default" }}
-                // Os ícones agem sozinhos, sem abrir o arquivo
+                // Os ícones e o menu agem sozinhos, sem abrir o arquivo
                 onClick={(event) => event.stopPropagation()}
               >
-                {props.fileActions(file).map((action) => (
-                  <Tooltip key={action.labelKey} title={t(action.labelKey)}>
-                    <IconButton
-                      size="small"
-                      color={action.color}
-                      aria-label={t("explorer.actionOn", {
-                        action: t(action.labelKey),
-                        name: file.name,
-                      })}
-                      onClick={action.onClick}
-                    >
-                      {action.icon}
-                    </IconButton>
-                  </Tooltip>
-                ))}
+                <RowButtons name={file.name} items={props.fileButtons(file)} />
+                <EntryMenu name={file.name} items={props.fileMenu(file)} />
               </TableCell>
             </TableRow>
           ))}
