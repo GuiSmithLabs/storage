@@ -25,7 +25,7 @@ export function buildBreadcrumbs(pathname: string, query?: URLSearchParams): Cru
   if (pathname.startsWith("/history") && type && id) return historyCrumbs(type, id);
 
   const segments = pathname.split("/").filter(Boolean);
-  if (segments.length === 0) return [{ labelKey: "nav.users", href: ROUTES.home }];
+  if (segments.length === 0) return [{ labelKey: "nav.projects", href: ROUTES.home }];
 
   const crumbs: Crumb[] = segments.map((segment, index) => {
     const href = `/${segments.slice(0, index + 1).join("/")}/`;

@@ -15,6 +15,10 @@ Planos: `docs/plano.md` e `docs/fase-*.md`.
 - Textos da interface sempre em pt-BR e en-US (i18next).
 - Git Flow (`develop`, `feature/*`), Conventional Commits. Nunca fazer `git push`.
 
+## Testes de hooks
+Dispensados em todas as fases, por decisão do dono do projeto (30/12/2026): exigiriam a React Testing Library, que a
+regra da Aktie restringe para fluxos de tela. Os demais testes e as coberturas mínimas continuam valendo.
+
 ## Conferir
 - `make dev-up`: painel em http://localhost:3022, API em http://localhost:3021 (Swagger em `/docs`).
 - `make lint` e `make test`; `npm run build` em `api/` e `front/`.

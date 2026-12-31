@@ -11,7 +11,9 @@
 4. Token aleatório de 32 bytes, guardado só como hash SHA-256 e devolvido uma única vez.
 5. **Estratégia do token:** Bearer; recusa token inativo, revogado ou de aplicação inativa; atualiza `lastUsedAt`; define a aplicação e o autor da requisição.
 6. Auditoria das duas entidades.
-7. **Front:** `/projects/`, `/projects/new/`, `/projects/edit/?id=…` (ativar e desativar, tamanho máximo de envio, tokens com botão de copiar, confirmação ao revogar) e histórico.
+7. `GET /v1/projects/current` (só token): a aplicação confere o próprio acesso. Acrescentada na implementação, para o
+   token poder ser testado antes das rotas de arquivos.
+8. **Front:** `/projects/`, `/projects/new/`, `/projects/edit/?id=…` (ativar e desativar, tamanho máximo de envio, tokens com botão de copiar, confirmação ao revogar) e histórico.
 
 ## Testes
 

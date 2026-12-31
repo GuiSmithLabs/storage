@@ -68,7 +68,7 @@ Duas estratégias (cookie do usuário do software; token Bearer da API), um guar
 |---|---|
 | `ADMIN` (só usuário do software) | usuários, aplicações, tokens, histórico |
 | `ANY` (usuário ou token) | pastas, arquivos |
-| `PROJECT` (só token) | nenhuma por enquanto |
+| `PROJECT` (só token) | `GET /v1/projects/current` (a aplicação do token) |
 | sem guard (qualquer pessoa) | `/files/:slug`, `/health`, login |
 
 Com token, a aplicação vem do próprio token e nada de outra aplicação é visível (responde 404). Com usuário, o `projectId` é informado na requisição.
@@ -94,7 +94,8 @@ Todos têm `createdAt` e `updatedAt` quando fizer sentido. `actorName` é copiad
 
 - Git Flow: `develop` e uma branch `feature/fase-N` por fase. Commits em Conventional Commits. O push é sempre feito por você.
 - Fim de cada fase: lint, prettier, testes, agente `code-quality-reviewer`, commit.
-- Testes com Jest: API com cobertura mínima de 50%, front com 30% (hooks, clients e utilitários).
+- Testes com Jest: API com cobertura mínima de 50%, front com 30% (clients e utilitários).
+- Testes de hooks do front dispensados em todas as fases, por decisão do dono do projeto (30/12/2026).
 - Segredos só em `.env`; os de produção são registrados no `security-inventory`.
 
 ## 9. Volta atrás

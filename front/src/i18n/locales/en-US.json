@@ -6,7 +6,8 @@
     "breadcrumbs": "Navigation",
     "menu": "Menu",
     "users": "Users",
-    "history": "History"
+    "history": "History",
+    "projects": "Applications"
   },
   "login": {
     "title": "Sign in",
@@ -94,7 +95,10 @@
       "email": "E-mail",
       "language": "Language",
       "active": "Active",
-      "password": "Password changed"
+      "password": "Password changed",
+      "description": "Description",
+      "maxFileSizeMb": "Maximum size (MB)",
+      "revoked": "Revoked"
     },
     "values": {
       "true": "Yes",
@@ -103,7 +107,59 @@
       "en-US": "English"
     },
     "types": {
-      "user": "User"
+      "user": "User",
+      "project": "Application",
+      "token": "Token"
+    }
+  },
+  "projects": {
+    "title": "Applications",
+    "new": "New application",
+    "newTitle": "New application",
+    "editTitle": "Edit application",
+    "columns": {
+      "name": "Name",
+      "description": "Description",
+      "active": "Status",
+      "createdAt": "Created at"
+    },
+    "active": "Active",
+    "inactive": "Inactive",
+    "form": {
+      "name": "Name",
+      "description": "Description",
+      "maxFileSizeMb": "Maximum file size (MB)",
+      "active": "Active application"
+    },
+    "errors": {
+      "genericError": "Could not save. Try again.",
+      "loadFailed": "Could not load the applications.",
+      "notFound": "Application not found."
+    }
+  },
+  "tokens": {
+    "title": "Tokens",
+    "description": "Used by the application to access the API.",
+    "generate": "Generate token",
+    "empty": "This application has no tokens yet.",
+    "never": "Never",
+    "name": "Name",
+    "rename": "Rename",
+    "revoke": "Revoke",
+    "revoked": "Revoked",
+    "copy": "Copy token",
+    "loadFailed": "Could not load the tokens.",
+    "actionFailed": "Could not complete the action. Try again.",
+    "confirmRevokeTitle": "Revoke this token?",
+    "confirmRevokeMessage": "Revoking is permanent: whoever uses this token loses access.",
+    "createdTitle": "Token generated",
+    "createdWarning": "Copy the token now. It will not be shown again.",
+    "createdDone": "I have copied it",
+    "columns": {
+      "active": "Active",
+      "createdAt": "Created at",
+      "lastUsedAt": "Last used",
+      "actions": "Actions"
     }
   }
 }

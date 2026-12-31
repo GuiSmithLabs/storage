@@ -6,9 +6,12 @@ import { PrismaModule } from "./database/prisma.module.js";
 import { AuditModule } from "./modules/audit/audit.module.js";
 import { AuthModule } from "./modules/auth/auth.module.js";
 import { JwtStrategy } from "./modules/auth/jwt.strategy.js";
+import { ProjectTokenStrategy } from "./modules/auth/project-token.strategy.js";
 import { BootstrapModule } from "./modules/bootstrap/bootstrap.module.js";
 import { HealthModule } from "./modules/health/health.module.js";
 import { UserModule } from "./modules/user/user.module.js";
+import { ProjectModule } from "./modules/project/project.module.js";
+import { TokenModule } from "./modules/token/token.module.js";
 
 @Module({
   imports: [
@@ -23,8 +26,10 @@ import { UserModule } from "./modules/user/user.module.js";
     HealthModule,
     AuthModule,
     UserModule,
+    ProjectModule,
+    TokenModule,
     BootstrapModule,
   ],
-  providers: [JwtStrategy],
+  providers: [JwtStrategy, ProjectTokenStrategy],
 })
 export class AppModule {}

@@ -16,6 +16,7 @@ import Typography from "@mui/material/Typography";
 import LogoutIcon from "@mui/icons-material/Logout";
 import MenuIcon from "@mui/icons-material/Menu";
 import StorageIcon from "@mui/icons-material/Storage";
+import FolderOpenIcon from "@mui/icons-material/FolderOpen";
 import PeopleIcon from "@mui/icons-material/People";
 import { useTranslation } from "react-i18next";
 import { useLogout } from "@/hooks/use-logout/use-logout";
@@ -26,7 +27,10 @@ import { LanguageSwitch } from "./language-switch";
 
 const SIDEBAR_WIDTH = 232;
 
-const NAV_ITEMS = [{ href: ROUTES.users, labelKey: "nav.users", Icon: PeopleIcon }];
+const NAV_ITEMS = [
+  { href: ROUTES.projects, labelKey: "nav.projects", Icon: FolderOpenIcon },
+  { href: ROUTES.users, labelKey: "nav.users", Icon: PeopleIcon },
+];
 
 const initialsOf = (name?: string) =>
   (name ?? "")

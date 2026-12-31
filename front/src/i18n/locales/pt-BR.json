@@ -6,7 +6,8 @@
     "breadcrumbs": "Navegação",
     "menu": "Menu",
     "users": "Usuários",
-    "history": "Histórico"
+    "history": "Histórico",
+    "projects": "Aplicações"
   },
   "login": {
     "title": "Entrar",
@@ -94,7 +95,10 @@
       "email": "E-mail",
       "language": "Idioma",
       "active": "Ativo",
-      "password": "Senha alterada"
+      "password": "Senha alterada",
+      "description": "Descrição",
+      "maxFileSizeMb": "Tamanho máximo (MB)",
+      "revoked": "Revogado"
     },
     "values": {
       "true": "Sim",
@@ -103,7 +107,59 @@
       "en-US": "Inglês"
     },
     "types": {
-      "user": "Usuário"
+      "user": "Usuário",
+      "project": "Aplicação",
+      "token": "Token"
+    }
+  },
+  "projects": {
+    "title": "Aplicações",
+    "new": "Nova aplicação",
+    "newTitle": "Nova aplicação",
+    "editTitle": "Editar aplicação",
+    "columns": {
+      "name": "Nome",
+      "description": "Descrição",
+      "active": "Status",
+      "createdAt": "Criada em"
+    },
+    "active": "Ativa",
+    "inactive": "Inativa",
+    "form": {
+      "name": "Nome",
+      "description": "Descrição",
+      "maxFileSizeMb": "Tamanho máximo por arquivo (MB)",
+      "active": "Aplicação ativa"
+    },
+    "errors": {
+      "genericError": "Não foi possível salvar. Tente novamente.",
+      "loadFailed": "Não foi possível carregar as aplicações.",
+      "notFound": "Aplicação não encontrada."
+    }
+  },
+  "tokens": {
+    "title": "Tokens",
+    "description": "Usados pela aplicação para acessar a API.",
+    "generate": "Gerar token",
+    "empty": "Esta aplicação ainda não tem tokens.",
+    "never": "Nunca",
+    "name": "Nome",
+    "rename": "Renomear",
+    "revoke": "Revogar",
+    "revoked": "Revogado",
+    "copy": "Copiar token",
+    "loadFailed": "Não foi possível carregar os tokens.",
+    "actionFailed": "Não foi possível concluir a ação. Tente novamente.",
+    "confirmRevokeTitle": "Revogar este token?",
+    "confirmRevokeMessage": "A revogação é definitiva: quem usa este token perde o acesso.",
+    "createdTitle": "Token gerado",
+    "createdWarning": "Copie o token agora. Ele não será exibido novamente.",
+    "createdDone": "Já copiei",
+    "columns": {
+      "active": "Ativo",
+      "createdAt": "Criado em",
+      "lastUsedAt": "Último uso",
+      "actions": "Ações"
     }
   }
 }
