@@ -84,13 +84,17 @@ export function EntriesTable(props: EntriesTableProps) {
             </TableRow>
           ))}
           {files.map((file) => (
-            <TableRow key={file.id} hover>
+            // A linha toda abre o arquivo; pelo teclado, o botão do nome faz o mesmo clique
+            <TableRow
+              key={file.id}
+              hover
+              onClick={() => props.onOpenFile(file)}
+              sx={{ cursor: "pointer" }}
+            >
               <TableCell sx={{ wordBreak: "break-word" }}>
                 <Link
                   component="button"
                   type="button"
-                  // Um clique abre: imagem na própria tela, o resto no link público
-                  onClick={() => props.onOpenFile(file)}
                   underline="hover"
                   color="inherit"
                   sx={nameLink}
@@ -106,7 +110,12 @@ export function EntriesTable(props: EntriesTableProps) {
               <TableCell sx={wideOnly}>{formatSize(file.size, i18n.language)}</TableCell>
               <TableCell sx={wideOnly}>{dateTime.format(new Date(file.createdAt))}</TableCell>
               <TableCell sx={wideOnly}>{dateTime.format(new Date(file.updatedAt))}</TableCell>
-              <TableCell align="right" sx={{ whiteSpace: "nowrap" }}>
+              <TableCell
+                align="right"
+                sx={{ whiteSpace: "nowrap", cursor: "default" }}
+                // Os ícones agem sozinhos, sem abrir o arquivo
+                onClick={(event) => event.stopPropagation()}
+              >
                 {props.fileActions(file).map((action) => (
                   <Tooltip key={action.labelKey} title={t(action.labelKey)}>
                     <IconButton
