@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 import NextLink from "next/link";
+import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -43,14 +44,30 @@ export function ProjectForm({ project }: { project?: Project }) {
           {t("projects.errors.genericError")}
         </Alert>
       )}
-      <Box sx={{ display: "flex", gap: 1.5, flexWrap: "wrap" }}>
-        <Button type="submit" variant="contained" disabled={saving}>
-          {saving ? t("common.saving") : t("common.save")}
-        </Button>
-        <Button component={NextLink} href={ROUTES.projects} color="inherit" disabled={saving}>
-          {t("common.cancel")}
-        </Button>
-        {project && <HistoryButton type="project" id={project.id} sx={{ ml: "auto" }} />}
+      <Box sx={{ display: "flex", alignItems: "flex-start", gap: 1 }}>
+        {/* Os botões quebram linha no celular; o relógio fica sempre no canto */}
+        <Box sx={{ display: "flex", flex: 1, gap: 1.5, flexWrap: "wrap" }}>
+          <Button type="submit" variant="contained" disabled={saving}>
+            {saving ? t("common.saving") : t("common.save")}
+          </Button>
+          <Button component={NextLink} href={ROUTES.projects} color="inherit" disabled={saving}>
+            {t("common.cancel")}
+          </Button>
+          {project && (
+            <Button
+              component={NextLink}
+              href={ROUTES.browse(project.id)}
+              variant="outlined"
+              color="primary"
+              // Contorno no verde cheio: o padrão do MUI é translúcido
+              sx={{ borderColor: "primary.main" }}
+              endIcon={<ArrowForwardIcon />}
+            >
+              {t("projects.viewFiles")}
+            </Button>
+          )}
+        </Box>
+        {project && <HistoryButton type="project" id={project.id} />}
       </Box>
       {project && (
         <FormControlLabel
@@ -90,13 +107,6 @@ export function ProjectForm({ project }: { project?: Project }) {
         fullWidth
         margin="normal"
       />
-      {project && (
-        <Box>
-          <Button component={NextLink} href={ROUTES.browse(project.id)}>
-            {t("projects.viewFiles")}
-          </Button>
-        </Box>
-      )}
     </Paper>
   );
 }
