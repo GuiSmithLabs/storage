@@ -1,6 +1,7 @@
 "use client";
 
 import NextLink from "next/link";
+import { useRouter } from "next/navigation";
 import DescriptionIcon from "@mui/icons-material/Description";
 import FolderIcon from "@mui/icons-material/Folder";
 import ImageIcon from "@mui/icons-material/Image";
@@ -39,6 +40,7 @@ export function EntriesTable(props: EntriesTableProps) {
   const { folders, files } = props;
   const { t, i18n } = useTranslation();
   const dateTime = useDateTimeFormat();
+  const router = useRouter();
 
   return (
     <TableContainer>
@@ -54,7 +56,12 @@ export function EntriesTable(props: EntriesTableProps) {
         </TableHead>
         <TableBody>
           {folders.map((folder) => (
-            <TableRow key={folder.id} hover>
+            <TableRow
+              key={folder.id}
+              hover
+              onClick={() => router.push(ROUTES.browse(folder.projectId, folder.id))}
+              sx={{ cursor: "pointer" }}
+            >
               <TableCell sx={{ wordBreak: "break-word" }}>
                 <Link
                   component={NextLink}
@@ -62,6 +69,8 @@ export function EntriesTable(props: EntriesTableProps) {
                   underline="hover"
                   color="inherit"
                   sx={nameLink}
+                  // O link navega sozinho (e permite abrir em outra aba), sem o clique da linha
+                  onClick={(event) => event.stopPropagation()}
                 >
                   <FolderIcon color="primary" fontSize="small" />
                   {folder.name}
@@ -70,7 +79,12 @@ export function EntriesTable(props: EntriesTableProps) {
               <TableCell sx={wideOnly}>-</TableCell>
               <TableCell sx={wideOnly}>{dateTime.format(new Date(folder.createdAt))}</TableCell>
               <TableCell sx={wideOnly}>{dateTime.format(new Date(folder.updatedAt))}</TableCell>
-              <TableCell align="right" sx={{ whiteSpace: "nowrap" }}>
+              <TableCell
+                align="right"
+                sx={{ whiteSpace: "nowrap", cursor: "default" }}
+                // O menu e seus itens agem sozinhos, sem abrir a pasta
+                onClick={(event) => event.stopPropagation()}
+              >
                 <EntryMenu
                   name={folder.name}
                   items={[
