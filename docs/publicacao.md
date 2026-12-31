@@ -24,22 +24,16 @@ backup (`make bkp`) e conferência da restauração (`make bkp-check`). O que fa
 
 ## 3. Depois de no ar
 
-- [ ] Entrar no painel, criar a aplicação do kanban, ajustar o tamanho máximo e gerar o token.
-- [ ] Incluir `storage` no VPS Backup (branch `feature/storage` daquele repositório). Só depois do deploy: antes disso o
-      backup termina com erro por não achar o projeto.
+- [ ] Entrar no painel, criar a primeira aplicação e gerar o token.
+- [ ] Incluir `storage` em `projects`, no `config.yml` do VPS Backup. Só depois do deploy: antes disso o backup termina
+      com erro por não achar o projeto.
 - [ ] `make bkp BKP_DIR=/tmp/storage-bkp && make bkp-check BKP_DIR=/tmp/storage-bkp`, e apagar a pasta.
 
-## 4. Virada do kanban
+## Aplicações que hoje usam o OperaFR
 
-A branch `feature/storage` do kanban faz o envio e a exclusão pelo Storage.
-
-- [ ] No `.env` do kanban: `STORAGE_URL=https://storage.guismith.com/api` e `STORAGE_TOKEN`.
-- [ ] Publicar. O kanban aplica a migration ao subir; ela só acrescenta a coluna `id_storage`.
-- [ ] Conferir um anexo e uma foto de perfil.
+Cada uma é ajustada no próprio repositório, fora deste projeto. Envio: `POST https://storage.guismith.com/api/v1/files`
+(multipart, campo `file`), com `Authorization: Bearer <token>`; a resposta traz o `id` e a `url`.
+Exclusão: `DELETE /api/v1/files/<id>`.
 
 Arquivos antigos continuam abrindo enquanto o OperaFR estiver ligado. **Quando ele for desligado, deixam de abrir**
 (não há migração).
-
-## Volta atrás
-
-Republicar o kanban anterior, com o OperaFR ligado. A coluna `id_storage` pode ficar.

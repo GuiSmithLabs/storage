@@ -1,5 +1,8 @@
 # Fase 5: Virada
 
+> Decisão do dono (31/12/2026): o kanban e o VPS Backup não são alterados a partir deste projeto. Os itens sobre eles
+> ficam como passos manuais; ver `publicacao.md`.
+
 **Objetivo:** publicar o Storage, guardar backup e passar o kanban a usá-lo.
 **Depende de:** fase 4.
 

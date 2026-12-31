@@ -8,8 +8,6 @@ dev-up:
 	docker container stop storage-api storage-front || true
 	([ -d api/node_modules ] || npm ci --prefix api) && ([ -d front/node_modules ] || npm ci --prefix front)
 	docker compose up storage-api-dev storage-front-dev -d --wait
-	# Deixa o kanban em desenvolvimento alcançar a API, se a rede dele existir
-	docker network connect kanban-shared-services storage-api-dev 2>/dev/null || true
 dev-migrate:
 	docker exec storage-api-dev npx prisma format
 	docker exec -it storage-api-dev npx prisma migrate dev
