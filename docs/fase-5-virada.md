@@ -9,8 +9,8 @@
 ## Passos
 
 1. **Imagens de produção:** `guismith/storage-api` e `guismith/storage-front`.
-2. **GitHub Actions:** testes, build, push e deploy na VPS, como no Notifier. É necessário criar na VPS o comando de deploy `storage`.
-3. **nginx e domínio** (a definir): `/api/` para a API sem o prefixo, `/files/` para a API, o resto para o front; HTTPS; limite de tentativas de login (`limit_req`); `client_max_body_size` de acordo com `MAX_UPLOAD_MB`.
+2. **GitHub Actions:** testes, build, push e deploy na VPS, como no Notifier. O usuário `deploy` da VPS já chama `deploy-project storage`.
+3. **nginx e domínio** (`storage.guismith.com`): `/api/` para a API sem o prefixo, `/files/` para a API, o resto para o front; HTTPS; limite de tentativas de login (`limit_req`); `client_max_body_size` de acordo com `MAX_UPLOAD_MB`.
 4. **Backup:** `scripts/backup.sh`, chamado por `make bkp BKP_DIR=…`, salva o banco e depois os arquivos (sem `uploads/tmp`) e falha se qualquer parte falhar.
 5. **VPS Backup:** incluir `storage` em `config.yml`. O backup é montado em `/tmp`, então o espaço livre precisa acompanhar o tamanho dos arquivos.
 6. **Restaurar o backup em um local de teste** antes de confiar nele.

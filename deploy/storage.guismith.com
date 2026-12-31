@@ -1,4 +1,4 @@
-# /etc/nginx/sites-available/storage.guismith.com  (domínio sugerido: ajustar se for outro)
+# /etc/nginx/sites-available/storage.guismith.com 
 # Painel, API e links públicos no mesmo domínio (o cookie de login exige isso):
 #   /api/...    -> API (porta 3021, sem o prefixo /api)
 #   /files/...  -> API (link público dos arquivos)

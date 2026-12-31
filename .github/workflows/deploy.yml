@@ -1,7 +1,6 @@
 name: Deploy
 
 on:
-  pull_request:
   push:
     branches: [main]
   workflow_dispatch:
@@ -10,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: deploy-${{ github.ref }}
+  group: deploy
   cancel-in-progress: false
 
 jobs:
@@ -46,7 +45,7 @@ jobs:
 
   deploy:
     needs: test
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5

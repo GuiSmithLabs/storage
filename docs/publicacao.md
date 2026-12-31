@@ -7,7 +7,7 @@ backup (`make bkp`) e conferência da restauração (`make bkp-check`). O que fa
 
 - [ ] Criar o repositório `storage` no GitHub e enviar `main` e `develop`.
 - [ ] Criar `guismith/storage-api` e `guismith/storage-front` no Docker Hub.
-- [ ] No GitHub: variáveis `DOCKER_USERNAME`, `VPS_USERNAME`, `VPS_IP`; segredos `DOCKER_TOKEN`, `VPS_SSH_PKEY`.
+- [ ] No GitHub: variáveis `DOCKER_USERNAME`, `VPS_USERNAME` (`deploy`), `VPS_IP`; segredos `DOCKER_TOKEN`, `VPS_SSH_PKEY`.
 - [ ] Registrar os segredos de produção no `security-inventory`.
 - [ ] Apontar o DNS do domínio para a VPS.
 
@@ -16,8 +16,8 @@ backup (`make bkp`) e conferência da restauração (`make bkp-check`). O que fa
 - [ ] Clonar em `/opt/projects/storage` e criar o `.env` a partir do `.env.example`, com senhas novas,
       `PUBLIC_URL=https://storage.guismith.com` e `MAX_UPLOAD_MB=100`.
 - [ ] `sudo chown -R 1000:1000 uploads`: a API roda com o uid 1000 e precisa gravar ali.
-- [ ] Criar o comando de deploy `storage` (o Actions o chama por SSH), por exemplo:
-      `cd /opt/projects/storage && git pull --ff-only && make up`.
+- [ ] Nada a criar para o deploy: o usuário `deploy` já chama `deploy-project storage`, que faz `git pull` da `main`
+      e `make up`. O repositório precisa ser público (ou a VPS ter credencial de leitura).
 - [ ] Gerar o certificado antes (`certbot certonly`), porque o arquivo do nginx já aponta para ele.
 - [ ] Copiar `deploy/storage.guismith.com` para `/etc/nginx/sites-available/` e ativar. Requer nginx 1.25.1 ou mais novo
       (`http2 on`).
