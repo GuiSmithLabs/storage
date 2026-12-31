@@ -7,7 +7,7 @@ import MuiBreadcrumbs from "@mui/material/Breadcrumbs";
 import Link from "@mui/material/Link";
 import Typography from "@mui/material/Typography";
 import { useTranslation } from "react-i18next";
-import { buildBreadcrumbs } from "@/lib/breadcrumbs";
+import { buildBreadcrumbs } from "@/lib/breadcrumbs/breadcrumbs";
 
 function Trail() {
   const { t } = useTranslation();

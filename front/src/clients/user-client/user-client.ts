@@ -1,5 +1,5 @@
-import { fetchAllPages } from "./fetch-all-pages";
-import { request } from "./http-client";
+import { fetchAllPages } from "@/clients/fetch-all-pages/fetch-all-pages";
+import { request } from "@/clients/http-client/http-client";
 
 export interface User {
   id: string;

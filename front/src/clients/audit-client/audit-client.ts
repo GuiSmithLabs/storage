@@ -1,4 +1,4 @@
-import { request } from "./http-client";
+import { request } from "@/clients/http-client/http-client";
 
 export interface AuditLog {
   id: string;

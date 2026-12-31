@@ -2,9 +2,13 @@
 
 import { useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
-import { userClient, type CreateUserInput, type UpdateUserInput } from "@/clients/user-client";
-import { ROUTES } from "@/lib/routes";
-import { toSaveUserError, type SaveUserError } from "@/lib/user-errors";
+import {
+  userClient,
+  type CreateUserInput,
+  type UpdateUserInput,
+} from "@/clients/user-client/user-client";
+import { ROUTES } from "@/lib/routes/routes";
+import { toSaveUserError, type SaveUserError } from "@/lib/user-errors/user-errors";
 
 // `id` ausente = criação; presente = edição. Ao salvar, volta para a listagem.
 export function useSaveUser(id?: string) {

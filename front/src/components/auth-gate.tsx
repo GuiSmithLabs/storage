@@ -5,8 +5,8 @@ import type { ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import Box from "@mui/material/Box";
 import CircularProgress from "@mui/material/CircularProgress";
-import { useSession } from "@/hooks/use-session";
-import { ROUTES } from "@/lib/routes";
+import { useSession } from "@/hooks/use-session/use-session";
+import { ROUTES } from "@/lib/routes/routes";
 
 // Páginas estáticas não têm middleware: a proteção é feita aqui, no navegador.
 // A API continua sendo a barreira real (responde 401 sem cookie válido).

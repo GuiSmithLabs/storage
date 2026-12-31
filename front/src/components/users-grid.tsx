@@ -7,8 +7,8 @@ import { enUS, ptBR } from "@mui/x-data-grid/locales";
 import Alert from "@mui/material/Alert";
 import Chip from "@mui/material/Chip";
 import { useTranslation } from "react-i18next";
-import type { User } from "@/clients/user-client";
-import { ROUTES } from "@/lib/routes";
+import type { User } from "@/clients/user-client/user-client";
+import { ROUTES } from "@/lib/routes/routes";
 import { GridToolbarControls } from "./grid-toolbar-controls";
 
 interface UsersGridProps {

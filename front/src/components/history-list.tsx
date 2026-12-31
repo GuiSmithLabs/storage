@@ -5,8 +5,8 @@ import Paper from "@mui/material/Paper";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { useTranslation } from "react-i18next";
-import type { AuditLog } from "@/clients/audit-client";
-import { toChangeLines } from "@/lib/audit-changes";
+import type { AuditLog } from "@/clients/audit-client/audit-client";
+import { toChangeLines } from "@/lib/audit-changes/audit-changes";
 import { DateTimeWithSeconds } from "./date-time-with-seconds";
 
 export function HistoryList({ logs }: { logs: AuditLog[] }) {

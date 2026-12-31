@@ -1,4 +1,4 @@
-import { ApiError } from "@/clients/http-client";
+import { ApiError } from "@/clients/http-client/http-client";
 import { toLoadFailure } from "./load-failure";
 
 describe("toLoadFailure", () => {

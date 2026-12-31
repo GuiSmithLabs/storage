@@ -1,9 +1,9 @@
 "use client";
 
 import { useCallback, useState } from "react";
-import { authClient, type LoginInput } from "@/clients/auth-client";
-import { ApiError } from "@/clients/http-client";
-import { useSession } from "./use-session";
+import { authClient, type LoginInput } from "@/clients/auth-client/auth-client";
+import { ApiError } from "@/clients/http-client/http-client";
+import { useSession } from "@/hooks/use-session/use-session";
 
 export type LoginError = "invalidCredentials" | "genericError";
 

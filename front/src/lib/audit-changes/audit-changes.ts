@@ -1,4 +1,4 @@
-import type { AuditLog } from "@/clients/audit-client";
+import type { AuditLog } from "@/clients/audit-client/audit-client";
 
 export interface ChangeLine {
   field: string;

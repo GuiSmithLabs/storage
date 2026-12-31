@@ -1,8 +1,8 @@
 "use client";
 
 import { useCallback } from "react";
-import { authClient } from "@/clients/auth-client";
-import { useSession } from "./use-session";
+import { authClient } from "@/clients/auth-client/auth-client";
+import { useSession } from "@/hooks/use-session/use-session";
 
 export function useLogout() {
   const { clear } = useSession();

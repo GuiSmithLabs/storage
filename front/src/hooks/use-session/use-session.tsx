@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
-import { authClient, type SessionUser } from "@/clients/auth-client";
+import { authClient, type SessionUser } from "@/clients/auth-client/auth-client";
 import { applyLanguage, isLanguage } from "@/i18n";
 
 type SessionStatus = "loading" | "authenticated" | "unauthenticated";

@@ -10,6 +10,8 @@ Planos: `docs/plano.md` e `docs/fase-*.md`.
 - Em todo formulário, o switch de ativo/inativo é o primeiro campo.
 - Telas de um registro (editar, histórico) mostram o ID no breadcrumb; o histórico mostra também o tipo,
   no breadcrumb e no título (nem tudo tem nome).
+- No front, cada client, hook e lib tem a própria pasta, com o teste dentro (`lib/routes/routes.ts`), sem
+  `index.ts`. É a única diferença de organização em relação ao `notifier`.
 - Textos da interface sempre em pt-BR e en-US (i18next).
 - Git Flow (`develop`, `feature/*`), Conventional Commits. Nunca fazer `git push`.
 

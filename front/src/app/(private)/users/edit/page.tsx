@@ -7,7 +7,7 @@ import CircularProgress from "@mui/material/CircularProgress";
 import Typography from "@mui/material/Typography";
 import { useTranslation } from "react-i18next";
 import { UserForm } from "@/components/user-form";
-import { useUser } from "@/hooks/use-user";
+import { useUser } from "@/hooks/use-user/use-user";
 
 // A rota é estática: o id vem por query string (/users/edit/?id=...)
 function EditUser() {

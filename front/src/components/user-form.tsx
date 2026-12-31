@@ -11,10 +11,10 @@ import FormControlLabel from "@mui/material/FormControlLabel";
 import Switch from "@mui/material/Switch";
 import TextField from "@mui/material/TextField";
 import { useTranslation } from "react-i18next";
-import type { User } from "@/clients/user-client";
-import { useSaveUser } from "@/hooks/use-save-user";
-import { useSession } from "@/hooks/use-session";
-import { ROUTES } from "@/lib/routes";
+import type { User } from "@/clients/user-client/user-client";
+import { useSaveUser } from "@/hooks/use-save-user/use-save-user";
+import { useSession } from "@/hooks/use-session/use-session";
+import { ROUTES } from "@/lib/routes/routes";
 
 // Mesmo formulário para criar (sem `user`) e editar (com `user`)
 export function UserForm({ user }: { user?: User }) {

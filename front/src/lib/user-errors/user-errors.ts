@@ -1,4 +1,4 @@
-import { ApiError } from "@/clients/http-client";
+import { ApiError } from "@/clients/http-client/http-client";
 
 export type SaveUserError = "emailInUse" | "genericError";
 

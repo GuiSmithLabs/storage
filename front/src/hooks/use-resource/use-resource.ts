@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { toLoadFailure, type LoadState } from "@/lib/load-failure";
+import { toLoadFailure, type LoadState } from "@/lib/load-failure/load-failure";
 
 interface ResourceResult<T> {
   load: unknown;

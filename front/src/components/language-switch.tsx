@@ -2,7 +2,7 @@
 
 import IconButton from "@mui/material/IconButton";
 import { useTranslation } from "react-i18next";
-import { useLanguage } from "@/hooks/use-language";
+import { useLanguage } from "@/hooks/use-language/use-language";
 
 const FLAG_SIZE = 28;
 

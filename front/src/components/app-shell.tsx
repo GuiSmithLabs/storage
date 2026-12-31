@@ -18,9 +18,9 @@ import MenuIcon from "@mui/icons-material/Menu";
 import StorageIcon from "@mui/icons-material/Storage";
 import PeopleIcon from "@mui/icons-material/People";
 import { useTranslation } from "react-i18next";
-import { useLogout } from "@/hooks/use-logout";
-import { useSession } from "@/hooks/use-session";
-import { ROUTES } from "@/lib/routes";
+import { useLogout } from "@/hooks/use-logout/use-logout";
+import { useSession } from "@/hooks/use-session/use-session";
+import { ROUTES } from "@/lib/routes/routes";
 import { Breadcrumbs } from "./breadcrumbs";
 import { LanguageSwitch } from "./language-switch";
 

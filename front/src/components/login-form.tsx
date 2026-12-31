@@ -9,7 +9,7 @@ import Paper from "@mui/material/Paper";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import { useTranslation } from "react-i18next";
-import { useLogin } from "@/hooks/use-login";
+import { useLogin } from "@/hooks/use-login/use-login";
 
 export function LoginForm() {
   const { t } = useTranslation();

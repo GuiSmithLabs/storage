@@ -1,4 +1,4 @@
-import { HISTORY_TYPES, ROUTES, SEGMENT_LABEL_KEYS } from "./routes";
+import { HISTORY_TYPES, ROUTES, SEGMENT_LABEL_KEYS } from "@/lib/routes/routes";
 
 export interface Crumb {
   labelKey?: string;

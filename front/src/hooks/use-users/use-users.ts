@@ -1,7 +1,7 @@
 "use client";
 
-import { userClient } from "@/clients/user-client";
-import { useList } from "./use-list";
+import { userClient } from "@/clients/user-client/user-client";
+import { useList } from "@/hooks/use-list/use-list";
 
 const load = () => userClient.listAll();
 

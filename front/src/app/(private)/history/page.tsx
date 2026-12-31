@@ -8,8 +8,8 @@ import Pagination from "@mui/material/Pagination";
 import Typography from "@mui/material/Typography";
 import { useTranslation } from "react-i18next";
 import { HistoryList } from "@/components/history-list";
-import { useHistory } from "@/hooks/use-history";
-import { HISTORY_TYPES } from "@/lib/routes";
+import { useHistory } from "@/hooks/use-history/use-history";
+import { HISTORY_TYPES } from "@/lib/routes/routes";
 
 // A rota é estática: o registro vem por query string (/history/?type=user&id=...)
 function History() {

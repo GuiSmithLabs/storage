@@ -7,8 +7,8 @@ import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import { useTranslation } from "react-i18next";
 import { UsersGrid } from "@/components/users-grid";
-import { useUsers } from "@/hooks/use-users";
-import { ROUTES } from "@/lib/routes";
+import { useUsers } from "@/hooks/use-users/use-users";
+import { ROUTES } from "@/lib/routes/routes";
 
 export default function UsersPage() {
   const { t } = useTranslation();
