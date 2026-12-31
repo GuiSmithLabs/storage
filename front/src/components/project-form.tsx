@@ -14,6 +14,7 @@ import { useTranslation } from "react-i18next";
 import type { Project } from "@/clients/project-client/project-client";
 import { useSaveProject } from "@/hooks/use-save-project/use-save-project";
 import { ROUTES } from "@/lib/routes/routes";
+import { HistoryButton } from "./history-button";
 
 // Mesmo formulário para criar (sem `project`) e editar (com `project`)
 export function ProjectForm({ project }: { project?: Project }) {
@@ -49,6 +50,7 @@ export function ProjectForm({ project }: { project?: Project }) {
         <Button component={NextLink} href={ROUTES.projects} color="inherit" disabled={saving}>
           {t("common.cancel")}
         </Button>
+        {project && <HistoryButton type="project" id={project.id} sx={{ ml: "auto" }} />}
       </Box>
       {project && (
         <FormControlLabel
@@ -89,12 +91,9 @@ export function ProjectForm({ project }: { project?: Project }) {
         margin="normal"
       />
       {project && (
-        <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
+        <Box>
           <Button component={NextLink} href={ROUTES.browse(project.id)}>
             {t("projects.viewFiles")}
-          </Button>
-          <Button component={NextLink} href={ROUTES.history("project", project.id)}>
-            {t("history.view")}
           </Button>
         </Box>
       )}

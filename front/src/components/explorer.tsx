@@ -2,8 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { DragEvent } from "react";
-import NextLink from "next/link";
+import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import CreateNewFolderIcon from "@mui/icons-material/CreateNewFolder";
+import DeleteIcon from "@mui/icons-material/Delete";
+import DownloadIcon from "@mui/icons-material/Download";
+import DriveFileMoveIcon from "@mui/icons-material/DriveFileMove";
+import EditIcon from "@mui/icons-material/Edit";
+import HistoryIcon from "@mui/icons-material/History";
 import UploadFileIcon from "@mui/icons-material/UploadFile";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
@@ -19,11 +24,11 @@ import type { Project } from "@/clients/project-client/project-client";
 import { useExplorerActions } from "@/hooks/use-explorer-actions/use-explorer-actions";
 import { useFolderContent } from "@/hooks/use-folder-content/use-folder-content";
 import type { useUploads } from "@/hooks/use-uploads/use-uploads";
-import { isViewableImage } from "@/lib/viewable-image/viewable-image";
 import { ROUTES } from "@/lib/routes/routes";
 import { ConfirmDialog } from "./confirm-dialog";
 import { EntriesTable } from "./entries-table";
-import { ImageDialog } from "./image-dialog";
+import type { EntryMenuItem } from "./entry-menu";
+import { FileDialog } from "./file-dialog";
 import { MoveDialog } from "./move-dialog";
 import { NameDialog } from "./name-dialog";
 import { RefreshButton } from "./refresh-button";
@@ -49,7 +54,7 @@ export function Explorer({ project, folder, uploads }: ExplorerProps) {
   const [renaming, setRenaming] = useState<Target | null>(null);
   const [moving, setMoving] = useState<Target | null>(null);
   const [deleting, setDeleting] = useState<Target | null>(null);
-  const [viewing, setViewing] = useState<FileEntry | null>(null);
+  const [viewingId, setViewingId] = useState<string | null>(null);
   // `keep` segura o aviso na tela quando ele traz o link para copiar à mão
   const [notice, setNotice] = useState<{ text: string; keep?: boolean } | null>(null);
 
@@ -99,6 +104,58 @@ export function Explorer({ project, folder, uploads }: ExplorerProps) {
       () => setNotice({ text: file.url, keep: true }),
     );
   };
+
+  // Lido da listagem: renomear atualiza a tela do arquivo, mover ou excluir a fecha
+  const viewing = content.files.find((file) => file.id === viewingId);
+
+  const downloadAction = (file: FileEntry): EntryMenuItem => ({
+    labelKey: "explorer.download",
+    color: "success",
+    icon: <DownloadIcon />,
+    // O servidor responde como anexo: a aba nova se fecha sozinha e a tela não muda
+    onClick: () => window.open(`${file.url}?download=1`, "_blank", "noopener"),
+  });
+  const deleteAction = (file: FileEntry): EntryMenuItem => ({
+    labelKey: "explorer.delete",
+    color: "error",
+    icon: <DeleteIcon />,
+    onClick: () => setDeleting({ kind: "file", entry: file }),
+  });
+  const copyAction = (file: FileEntry): EntryMenuItem => ({
+    labelKey: "explorer.copyLink",
+    color: "info",
+    icon: <ContentCopyIcon />,
+    onClick: () => copyLink(file),
+  });
+  // A linha da lista traz o essencial; o resto fica na tela do arquivo
+  const rowActions = (file: FileEntry): EntryMenuItem[] => [
+    copyAction(file),
+    downloadAction(file),
+    deleteAction(file),
+  ];
+  const dialogActions = (file: FileEntry): EntryMenuItem[] => [
+    copyAction(file),
+    downloadAction(file),
+    {
+      labelKey: "explorer.rename",
+      color: "warning",
+      icon: <EditIcon />,
+      onClick: () => setRenaming({ kind: "file", entry: file }),
+    },
+    {
+      labelKey: "explorer.move",
+      color: "secondary",
+      icon: <DriveFileMoveIcon />,
+      onClick: () => setMoving({ kind: "file", entry: file }),
+    },
+    {
+      labelKey: "history.view",
+      color: "primary",
+      icon: <HistoryIcon />,
+      href: ROUTES.history("file", file.id),
+    },
+    deleteAction(file),
+  ];
 
   const empty = content.folders.length === 0 && content.files.length === 0;
 
@@ -197,29 +254,15 @@ export function Explorer({ project, folder, uploads }: ExplorerProps) {
             onRenameFolder={(entry) => setRenaming({ kind: "folder", entry })}
             onMoveFolder={(entry) => setMoving({ kind: "folder", entry })}
             onDeleteFolder={(entry) => setDeleting({ kind: "folder", entry })}
-            onRenameFile={(entry) => setRenaming({ kind: "file", entry })}
-            onMoveFile={(entry) => setMoving({ kind: "file", entry })}
-            onDeleteFile={(entry) => setDeleting({ kind: "file", entry })}
-            onCopyLink={copyLink}
-            onOpenFile={(file) =>
-              isViewableImage(file.mimeType)
-                ? setViewing(file)
-                : window.open(file.url, "_blank", "noopener")
-            }
+            fileActions={rowActions}
+            onOpenFile={(file) => {
+              // Um erro antigo da listagem não deve reaparecer dentro do arquivo
+              actions.dismissError();
+              setViewingId(file.id);
+            }}
           />
         )}
       </Paper>
-      <Box sx={{ mt: 2 }}>
-        <Button
-          component={NextLink}
-          href={
-            folder ? ROUTES.history("folder", folder.id) : ROUTES.history("project", project.id)
-          }
-        >
-          {t("history.view")}
-        </Button>
-      </Box>
-
       {creating && (
         <NameDialog
           title={t("explorer.newFolder")}
@@ -248,7 +291,14 @@ export function Explorer({ project, folder, uploads }: ExplorerProps) {
         />
       )}
       {viewing && (
-        <ImageDialog name={viewing.name} url={viewing.url} onClose={() => setViewing(null)} />
+        <FileDialog
+          name={viewing.name}
+          url={viewing.url}
+          mimeType={viewing.mimeType}
+          actions={dialogActions(viewing)}
+          errorKey={actions.errorKey}
+          onClose={() => setViewingId(null)}
+        />
       )}
       <ConfirmDialog
         open={deleting !== null}

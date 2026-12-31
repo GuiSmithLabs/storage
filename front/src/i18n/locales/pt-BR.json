@@ -196,6 +196,7 @@
     "columns": {
       "name": "Nome",
       "size": "Tamanho",
+      "createdAt": "Criado em",
       "updatedAt": "Atualizado em",
       "actions": "Ações"
     },
@@ -208,6 +209,9 @@
       "gone": "Este item não existe mais.",
       "uploadFailed": "Não foi possível enviar o arquivo.",
       "actionFailed": "Não foi possível concluir a ação. Tente novamente."
-    }
+    },
+    "openInNewTab": "Abrir em outra aba",
+    "noPreview": "Sem pré-visualização para este tipo de arquivo.",
+    "actionOn": "{{action}}: {{name}}"
   }
 }

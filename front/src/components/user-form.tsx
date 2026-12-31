@@ -15,6 +15,7 @@ import type { User } from "@/clients/user-client/user-client";
 import { useSaveUser } from "@/hooks/use-save-user/use-save-user";
 import { useSession } from "@/hooks/use-session/use-session";
 import { ROUTES } from "@/lib/routes/routes";
+import { HistoryButton } from "./history-button";
 
 // Mesmo formulário para criar (sem `user`) e editar (com `user`)
 export function UserForm({ user }: { user?: User }) {
@@ -46,6 +47,7 @@ export function UserForm({ user }: { user?: User }) {
         <Button component={NextLink} href={ROUTES.users} color="inherit" disabled={saving}>
           {t("users.form.cancel")}
         </Button>
+        {user && <HistoryButton type="user" id={user.id} sx={{ ml: "auto" }} />}
       </Box>
       {user && (
         <FormControlLabel
@@ -90,13 +92,6 @@ export function UserForm({ user }: { user?: User }) {
         fullWidth
         margin="normal"
       />
-      {user && (
-        <Box>
-          <Button component={NextLink} href={ROUTES.history("user", user.id)}>
-            {t("history.view")}
-          </Button>
-        </Box>
-      )}
     </Paper>
   );
 }

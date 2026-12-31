@@ -1,7 +1,6 @@
 "use client";
 
 import NextLink from "next/link";
-import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import DescriptionIcon from "@mui/icons-material/Description";
 import FolderIcon from "@mui/icons-material/Folder";
 import ImageIcon from "@mui/icons-material/Image";
@@ -20,7 +19,7 @@ import type { Folder } from "@/clients/folder-client/folder-client";
 import { useDateTimeFormat } from "@/hooks/use-date-time-format/use-date-time-format";
 import { formatSize } from "@/lib/format-size/format-size";
 import { ROUTES } from "@/lib/routes/routes";
-import { EntryMenu } from "./entry-menu";
+import { EntryMenu, type EntryMenuItem } from "./entry-menu";
 
 interface EntriesTableProps {
   folders: Folder[];
@@ -29,10 +28,7 @@ interface EntriesTableProps {
   onMoveFolder: (folder: Folder) => void;
   onDeleteFolder: (folder: Folder) => void;
   onOpenFile: (file: FileEntry) => void;
-  onCopyLink: (file: FileEntry) => void;
-  onRenameFile: (file: FileEntry) => void;
-  onMoveFile: (file: FileEntry) => void;
-  onDeleteFile: (file: FileEntry) => void;
+  fileActions: (file: FileEntry) => EntryMenuItem[];
 }
 
 // Só o essencial no celular: nome e ações
@@ -51,6 +47,7 @@ export function EntriesTable(props: EntriesTableProps) {
           <TableRow>
             <TableCell>{t("explorer.columns.name")}</TableCell>
             <TableCell sx={wideOnly}>{t("explorer.columns.size")}</TableCell>
+            <TableCell sx={wideOnly}>{t("explorer.columns.createdAt")}</TableCell>
             <TableCell sx={wideOnly}>{t("explorer.columns.updatedAt")}</TableCell>
             <TableCell align="right">{t("explorer.columns.actions")}</TableCell>
           </TableRow>
@@ -71,6 +68,7 @@ export function EntriesTable(props: EntriesTableProps) {
                 </Link>
               </TableCell>
               <TableCell sx={wideOnly}>-</TableCell>
+              <TableCell sx={wideOnly}>{dateTime.format(new Date(folder.createdAt))}</TableCell>
               <TableCell sx={wideOnly}>{dateTime.format(new Date(folder.updatedAt))}</TableCell>
               <TableCell align="right" sx={{ whiteSpace: "nowrap" }}>
                 <EntryMenu
@@ -106,31 +104,24 @@ export function EntriesTable(props: EntriesTableProps) {
                 </Link>
               </TableCell>
               <TableCell sx={wideOnly}>{formatSize(file.size, i18n.language)}</TableCell>
+              <TableCell sx={wideOnly}>{dateTime.format(new Date(file.createdAt))}</TableCell>
               <TableCell sx={wideOnly}>{dateTime.format(new Date(file.updatedAt))}</TableCell>
               <TableCell align="right" sx={{ whiteSpace: "nowrap" }}>
-                <Tooltip title={t("explorer.copyLink")}>
-                  <IconButton
-                    size="small"
-                    aria-label={t("explorer.copyLink")}
-                    onClick={() => props.onCopyLink(file)}
-                  >
-                    <ContentCopyIcon fontSize="small" />
-                  </IconButton>
-                </Tooltip>
-                <EntryMenu
-                  name={file.name}
-                  items={[
-                    {
-                      labelKey: "explorer.download",
-                      // O servidor responde como anexo: a aba nova se fecha sozinha e a tela não muda
-                      onClick: () => window.open(`${file.url}?download=1`, "_blank", "noopener"),
-                    },
-                    { labelKey: "explorer.rename", onClick: () => props.onRenameFile(file) },
-                    { labelKey: "explorer.move", onClick: () => props.onMoveFile(file) },
-                    { labelKey: "history.view", href: ROUTES.history("file", file.id) },
-                    { labelKey: "explorer.delete", onClick: () => props.onDeleteFile(file) },
-                  ]}
-                />
+                {props.fileActions(file).map((action) => (
+                  <Tooltip key={action.labelKey} title={t(action.labelKey)}>
+                    <IconButton
+                      size="small"
+                      color={action.color}
+                      aria-label={t("explorer.actionOn", {
+                        action: t(action.labelKey),
+                        name: file.name,
+                      })}
+                      onClick={action.onClick}
+                    >
+                      {action.icon}
+                    </IconButton>
+                  </Tooltip>
+                ))}
               </TableCell>
             </TableRow>
           ))}

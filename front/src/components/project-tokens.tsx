@@ -1,11 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import NextLink from "next/link";
 import AddIcon from "@mui/icons-material/Add";
 import BlockIcon from "@mui/icons-material/Block";
 import EditIcon from "@mui/icons-material/Edit";
-import HistoryIcon from "@mui/icons-material/History";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -25,10 +23,10 @@ import { useTranslation } from "react-i18next";
 import type { Token } from "@/clients/token-client/token-client";
 import { useDateTimeFormat } from "@/hooks/use-date-time-format/use-date-time-format";
 import { useProjectTokens } from "@/hooks/use-project-tokens/use-project-tokens";
-import { ROUTES } from "@/lib/routes/routes";
 import { ConfirmDialog } from "./confirm-dialog";
 import { CreatedTokenDialog } from "./created-token-dialog";
 import { RefreshButton } from "./refresh-button";
+import { HistoryButton } from "./history-button";
 import { NameDialog } from "./name-dialog";
 
 export function ProjectTokens({ projectId }: { projectId: string }) {
@@ -108,16 +106,7 @@ export function ProjectTokens({ projectId }: { projectId: string }) {
                       : t("tokens.never")}
                   </TableCell>
                   <TableCell align="right" sx={{ whiteSpace: "nowrap" }}>
-                    <Tooltip title={t("history.view")}>
-                      <IconButton
-                        size="small"
-                        aria-label={t("history.view")}
-                        component={NextLink}
-                        href={ROUTES.history("token", token.id)}
-                      >
-                        <HistoryIcon fontSize="small" />
-                      </IconButton>
-                    </Tooltip>
+                    <HistoryButton type="token" id={token.id} />
                     {!token.revokedAt && (
                       <>
                         <Tooltip title={t("tokens.rename")}>
